@@ -1,62 +1,418 @@
+
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>NexoApp Live Streaming</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        #root { width: 100vw; height: 100vh; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>NexoApp Live</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #080d18;
+    color: white;
+    min-height: 100vh;
+}
+
+header {
+    padding: 20px;
+    background: #101a2c;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    color: #25d6a2;
+    font-size: 23px;
+    font-weight: bold;
+}
+
+.container {
+    width: 92%;
+    max-width: 550px;
+    margin: 25px auto;
+}
+
+h2 {
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #aab5c8;
+    margin-bottom: 25px;
+    line-height: 1.5;
+}
+
+label {
+    display: block;
+    margin: 17px 0 8px;
+    color: #dbe4f3;
+}
+
+input, textarea, select {
+    width: 100%;
+    padding: 14px;
+    border-radius: 9px;
+    border: 1px solid #34435c;
+    background: #142037;
+    color: white;
+    font-size: 15px;
+}
+
+textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+
+button {
+    border: none;
+    border-radius: 9px;
+    padding: 14px;
+    font-size: 15px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.primary {
+    width: 100%;
+    background: #13c995;
+    color: #061b16;
+    margin-top: 22px;
+}
+
+.secondary {
+    background: #253653;
+    color: white;
+}
+
+.camera {
+    width: 100%;
+    height: 250px;
+    margin-top: 18px;
+    background: #000;
+    border-radius: 12px;
+    object-fit: cover;
+}
+
+.controls {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.controls button {
+    flex: 1;
+}
+
+.switchrow {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 0;
+    border-bottom: 1px solid #27364d;
+}
+
+.switchrow input {
+    width: 22px;
+    height: 22px;
+}
+
+.hidden {
+    display: none;
+}
+
+#meet {
+    position: fixed;
+    inset: 0;
+    background: black;
+    z-index: 10;
+}
+
+.back {
+    color: #25d6a2;
+    background: transparent;
+    padding: 8px 0;
+    margin-bottom: 15px;
+}
+
+.note {
+    color: #aab5c8;
+    font-size: 12px;
+    line-height: 1.5;
+    margin-top: 12px;
+}
+</style>
 </head>
+
 <body>
-    <div id="root"></div>
 
-    <script src="https://unpkg.com/@zegocloud/zego-uikit-prebuilt/zego-uikit-prebuilt.js"></script>
-    <script>
-        function getUrlParams(url) {
-            let urlStr = url.split('?')[1];
-            if (!urlStr) return {};
-            return Object.fromEntries(new URLSearchParams(urlStr).entries());
+<header>
+    <div class="logo">NEXOAPP LIVE</div>
+    <div>● Live Streaming</div>
+</header>
+
+<div class="container" id="setup">
+
+    <h2>Create a Live Broadcast</h2>
+    <p class="subtitle">
+        Share your message with people around the world.
+    </p>
+
+    <label>Broadcast Title</label>
+    <input id="title" placeholder="Enter your broadcast title">
+
+    <label>Description</label>
+    <textarea id="description"
+    placeholder="Tell viewers what your broadcast is about"></textarea>
+
+    <label>Category</label>
+    <select id="category">
+        <option value="General">General</option>
+        <option value="Religion">Religion & Ministry</option>
+        <option value="Education">Education</option>
+        <option value="Music">Music</option>
+        <option value="News">News</option>
+        <option value="Entertainment">Entertainment</option>
+        <option value="Other">Other</option>
+    </select>
+
+    <label>Audience</label>
+    <select id="audience">
+        <option value="public">Public</option>
+        <option value="private">Private</option>
+    </select>
+
+    <video id="preview" class="camera" autoplay muted playsinline></video>
+
+    <div class="controls">
+        <button class="secondary" onclick="startCamera()">
+            Camera Preview
+        </button>
+        <button class="secondary" onclick="switchCamera()">
+            Switch Camera
+        </button>
+    </div>
+
+    <div class="switchrow">
+        <span>Microphone enabled</span>
+        <input type="checkbox" id="mic" checked>
+    </div>
+
+    <div class="switchrow">
+        <span>Allow comments</span>
+        <input type="checkbox" id="comments" checked>
+    </div>
+
+    <button class="primary" onclick="startLive()">
+        START LIVE
+    </button>
+
+    <p class="note">
+        Camera and microphone permissions are required.
+        Private broadcasts require access control on the server.
+    </p>
+</div>
+
+<div class="container hidden" id="viewer">
+
+    <button class="back" onclick="goBack()">← Back</button>
+
+    <h2 id="liveTitle">Live Broadcast</h2>
+    <p class="subtitle" id="liveDescription"></p>
+
+    <p id="liveCategory"></p>
+    <p style="color:#25d6a2;margin-top:12px">
+        ● LIVE BROADCAST
+    </p>
+
+    <button class="primary" onclick="joinLive()">
+        JOIN LIVE
+    </button>
+</div>
+
+<div id="meet" class="hidden"></div>
+
+<script>
+const JITSI_DOMAIN = "nexoapp-meet.duckdns.org";
+
+let cameraStream = null;
+let currentCamera = "user";
+let jitsiAPI = null;
+let broadcastRoom = "";
+let hostName = "NexoApp Host";
+
+const params = new URLSearchParams(window.location.search);
+const pageRole = params.get("role") || "host";
+
+async function startCamera() {
+    try {
+        if (cameraStream) {
+            cameraStream.getTracks().forEach(track => track.stop());
         }
 
-        const appID = 747640475;
-        const serverSecret = "f043619bceef40c26c0c3b46432eca06";
+        cameraStream = await navigator.mediaDevices.getUserMedia({
+            video: { facingMode: currentCamera },
+            audio: false
+        });
 
-        const roomID = getUrlParams(window.location.href)['roomID'] || "nexo_test_room";
-        const userID = Math.floor(Math.random() * 10000) + "";
-        const userName = "User_" + userID;
+        document.getElementById("preview").srcObject = cameraStream;
 
-        const kitToken = ZegoUIKitPrebuilt.generateKitTokenForTest(
-            appID, serverSecret, roomID, userID, userName
-        );
+    } catch (error) {
+        alert("Unable to access camera. Please allow camera permission.");
+    }
+}
 
-        const roleParam = getUrlParams(window.location.href)['role'] || 'Host';
-        const role = roleParam === 'Host' ? ZegoUIKitPrebuilt.Host : ZegoUIKitPrebuilt.Audience;
+async function switchCamera() {
+    currentCamera =
+        currentCamera === "user" ? "environment" : "user";
 
-        const zp = ZegoUIKitPrebuilt.create(kitToken);
+    await startCamera();
+}
 
-        const joinConfig = {
-            container: document.querySelector("#root"),
-            scenario: {
-                mode: ZegoUIKitPrebuilt.LiveStreaming,
-                config: {
-                    role: role
-                }
+function createRoomID() {
+    return "nexo-live-" +
+        Date.now().toString(36) +
+        Math.random().toString(36).substring(2, 7);
+}
+
+function startLive() {
+    const title = document.getElementById("title").value.trim();
+    const description =
+        document.getElementById("description").value.trim();
+
+    if (!title || !description) {
+        alert("Please enter your broadcast title and description.");
+        return;
+    }
+
+    broadcastRoom = createRoomID();
+
+    const broadcast = {
+        title: title,
+        description: description,
+        category: document.getElementById("category").value,
+        audience: document.getElementById("audience").value,
+        comments: document.getElementById("comments").checked,
+        room: broadcastRoom
+    };
+
+    sessionStorage.setItem(
+        "nexoBroadcast",
+        JSON.stringify(broadcast)
+    );
+
+    if (cameraStream) {
+        cameraStream.getTracks().forEach(track => track.stop());
+    }
+
+    openJitsi(true);
+}
+
+function joinLive() {
+    openJitsi(false);
+}
+
+function openJitsi(isHost) {
+    document.getElementById("setup").classList.add("hidden");
+    document.getElementById("viewer").classList.add("hidden");
+    document.getElementById("meet").classList.remove("hidden");
+
+    const script = document.createElement("script");
+    script.src = "https://" + JITSI_DOMAIN + "/external_api.js";
+
+    script.onload = function() {
+        const room = isHost
+            ? broadcastRoom
+            : params.get("room");
+
+        if (!room) {
+            alert("Broadcast room is missing.");
+            return;
+        }
+
+        const api = new JitsiMeetExternalAPI(JITSI_DOMAIN, {
+            roomName: room,
+            parentNode: document.getElementById("meet"),
+
+            userInfo: {
+                displayName: isHost ? hostName : "NexoApp Viewer"
             },
-            sharedLinks: [{
-                name: 'Join as Audience',
-                url: 'https://nexoappofficial.github.io/nexo-live-stream./?roomID=' + roomID + '&role=Audience'
-            }],
-            showTextChat: true,
-            showUserList: true
-        };
 
-        if (role === ZegoUIKitPrebuilt.Host) {
-            joinConfig.showScreenSharingButton = true;
+            configOverwrite: {
+                prejoinPageEnabled: false,
+                startWithAudioMuted: !isHost,
+                startWithVideoMuted: !isHost,
+                disableDeepLinking: true
+            },
+
+            interfaceConfigOverwrite: {
+                MOBILE_APP_PROMO: false,
+                SHOW_JITSI_WATERMARK: false,
+                SHOW_WATERMARK_FOR_GUESTS: false,
+                TOOLBAR_BUTTONS: isHost
+                    ? ["microphone", "camera", "hangup"]
+                    : ["chat", "hangup"]
+            }
+        });
+
+        jitsiAPI = api;
+
+        if (isHost) {
+            const broadcast = JSON.parse(
+                sessionStorage.getItem("nexoBroadcast")
+            );
+
+            const shareURL =
+                window.location.origin +
+                window.location.pathname +
+                "?role=viewer&room=" +
+                encodeURIComponent(room);
+
+            console.log("Broadcast details:", broadcast);
+            console.log("Viewer link:", shareURL);
         }
+    };
 
-        zp.joinRoom(joinConfig);
-    </script>
+    script.onerror = function() {
+        alert("Unable to connect to NexoApp Live server.");
+    };
+
+    document.body.appendChild(script);
+}
+
+function goBack() {
+    document.getElementById("viewer").classList.remove("hidden");
+    document.getElementById("meet").classList.add("hidden");
+}
+
+if (pageRole === "viewer") {
+    document.getElementById("setup").classList.add("hidden");
+    document.getElementById("viewer").classList.remove("hidden");
+
+    const room = params.get("room");
+    const broadcast = JSON.parse(
+        sessionStorage.getItem("nexoBroadcast") || "null"
+    );
+
+    if (broadcast && broadcast.room === room) {
+        document.getElementById("liveTitle").textContent =
+            broadcast.title;
+
+        document.getElementById("liveDescription").textContent =
+            broadcast.description;
+
+        document.getElementById("liveCategory").textContent =
+            broadcast.category;
+    }
+}
+</script>
+
 </body>
 </html>
