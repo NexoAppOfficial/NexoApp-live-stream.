@@ -8,60 +8,70 @@
 
 <style>
 * {
+    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    box-sizing: border-box;
     font-family: Arial, sans-serif;
 }
 
 body {
-    background: #080d18;
+    background: #080e1b;
     color: white;
     min-height: 100vh;
 }
 
 header {
-    padding: 20px;
-    background: #101a2c;
+    height: 65px;
+    background: #111c30;
     display: flex;
-    justify-content: space-between;
     align-items: center;
+    justify-content: space-between;
+    padding: 0 15px;
 }
 
 .logo {
-    color: #25d6a2;
-    font-size: 23px;
+    color: #20d6a0;
+    font-size: 21px;
     font-weight: bold;
 }
 
+.live-badge {
+    background: #ed1738;
+    padding: 7px 12px;
+    border-radius: 7px;
+    font-weight: bold;
+    font-size: 13px;
+}
+
 .container {
-    width: 92%;
-    max-width: 550px;
-    margin: 25px auto;
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    padding: 18px;
 }
 
 h2 {
-    margin-bottom: 10px;
+    margin-bottom: 8px;
 }
 
 .subtitle {
-    color: #aab5c8;
-    margin-bottom: 25px;
+    color: #aab6ca;
     line-height: 1.5;
+    margin-bottom: 20px;
 }
 
 label {
     display: block;
-    margin: 17px 0 8px;
-    color: #dbe4f3;
+    margin: 16px 0 8px;
+    color: #dce5f4;
 }
 
 input, textarea, select {
     width: 100%;
     padding: 14px;
-    border-radius: 9px;
     border: 1px solid #34435c;
-    background: #142037;
+    border-radius: 9px;
+    background: #142139;
     color: white;
     font-size: 15px;
 }
@@ -73,77 +83,170 @@ textarea {
 
 button {
     border: none;
+    padding: 13px;
     border-radius: 9px;
-    padding: 14px;
-    font-size: 15px;
     font-weight: bold;
     cursor: pointer;
 }
 
 .primary {
     width: 100%;
-    background: #13c995;
-    color: #061b16;
-    margin-top: 22px;
+    background: #17ce9b;
+    color: #071b16;
+    margin-top: 20px;
+    font-size: 16px;
 }
 
 .secondary {
-    background: #253653;
+    background: #263650;
     color: white;
 }
 
-.camera {
-    width: 100%;
-    height: 250px;
-    margin-top: 18px;
-    background: #000;
-    border-radius: 12px;
-    object-fit: cover;
-}
-
-.controls {
-    display: flex;
-    gap: 10px;
-    margin-top: 12px;
-}
-
-.controls button {
-    flex: 1;
-}
-
-.switchrow {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 15px 0;
-    border-bottom: 1px solid #27364d;
-}
-
-.switchrow input {
-    width: 22px;
-    height: 22px;
-}
-
 .hidden {
-    display: none;
+    display: none !important;
+}
+
+/* VERTICAL LIVE SCREEN */
+
+#liveScreen {
+    width: 100%;
+    max-width: 650px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100vh - 65px);
+}
+
+.broadcast-heading {
+    padding: 13px 15px;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.broadcast-heading p {
+    color: #aab6ca;
+    font-size: 13px;
+}
+
+.video-stage {
+    width: 100%;
+    height: 45vh;
+    min-height: 230px;
+    max-height: 440px;
+    background: #000;
+    position: relative;
+    overflow: hidden;
 }
 
 #meet {
-    position: fixed;
-    inset: 0;
-    background: black;
-    z-index: 10;
+    width: 100%;
+    height: 100%;
 }
 
-.back {
-    color: #25d6a2;
-    background: transparent;
-    padding: 8px 0;
-    margin-bottom: 15px;
+#meet iframe {
+    width: 100% !important;
+    height: 100% !important;
+    border: 0;
+}
+
+.viewer-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 15px;
+    background: #111c30;
+}
+
+.viewer-count {
+    color: #20d6a0;
+    font-weight: bold;
+}
+
+.comments {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-height: 160px;
+    background: #101a2c;
+    margin: 10px;
+    border-radius: 12px;
+    overflow: hidden;
+}
+
+.comments-heading {
+    padding: 13px;
+    border-bottom: 1px solid #2b3a51;
+    font-weight: bold;
+}
+
+#commentList {
+    padding: 12px;
+    flex: 1;
+    overflow-y: auto;
+    min-height: 90px;
+}
+
+.comment {
+    margin-bottom: 12px;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+.comment strong {
+    color: #20d6a0;
+}
+
+.comment-input {
+    display: flex;
+    gap: 7px;
+    padding: 10px;
+    border-top: 1px solid #2b3a51;
+}
+
+.comment-input input {
+    min-width: 0;
+}
+
+.send-button {
+    background: #1475ed;
+    color: white;
+}
+
+.live-controls {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    gap: 5px;
+    padding: 12px 7px;
+    background: #111c30;
+    position: sticky;
+    bottom: 0;
+}
+
+.control-button {
+    background: #263650;
+    color: white;
+    flex: 1;
+    font-size: 12px;
+    padding: 12px 4px;
+}
+
+.end-button {
+    background: #ed1738;
+    color: white;
+    flex: 1.2;
+}
+
+.share-button {
+    width: 100%;
+    background: #263650;
+    color: white;
+    margin: 10px 0;
 }
 
 .note {
-    color: #aab5c8;
+    color: #9eacc1;
     font-size: 12px;
     line-height: 1.5;
     margin-top: 12px;
@@ -155,10 +258,12 @@ button {
 
 <header>
     <div class="logo">NEXOAPP LIVE</div>
-    <div>● Live Streaming</div>
+    <div class="live-badge" id="statusBadge">● READY</div>
 </header>
 
-<div class="container" id="setup">
+<!-- HOST SETUP SCREEN -->
+
+<div class="container" id="setupScreen">
 
     <h2>Create a Live Broadcast</h2>
     <p class="subtitle">
@@ -166,21 +271,21 @@ button {
     </p>
 
     <label>Broadcast Title</label>
-    <input id="title" placeholder="Enter your broadcast title">
+    <input id="broadcastTitle"
+           placeholder="Enter broadcast title">
 
     <label>Description</label>
-    <textarea id="description"
-    placeholder="Tell viewers what your broadcast is about"></textarea>
+    <textarea id="broadcastDescription"
+              placeholder="Describe your broadcast"></textarea>
 
     <label>Category</label>
     <select id="category">
-        <option value="General">General</option>
-        <option value="Religion">Religion & Ministry</option>
-        <option value="Education">Education</option>
-        <option value="Music">Music</option>
-        <option value="News">News</option>
-        <option value="Entertainment">Entertainment</option>
-        <option value="Other">Other</option>
+        <option>Religion & Ministry</option>
+        <option>Education</option>
+        <option>Music</option>
+        <option>Entertainment</option>
+        <option>News</option>
+        <option>General</option>
     </select>
 
     <label>Audience</label>
@@ -189,91 +294,147 @@ button {
         <option value="private">Private</option>
     </select>
 
-    <video id="preview" class="camera" autoplay muted playsinline></video>
-
-    <div class="controls">
-        <button class="secondary" onclick="startCamera()">
-            Camera Preview
-        </button>
-        <button class="secondary" onclick="switchCamera()">
-            Switch Camera
-        </button>
-    </div>
-
-    <div class="switchrow">
-        <span>Microphone enabled</span>
-        <input type="checkbox" id="mic" checked>
-    </div>
-
-    <div class="switchrow">
-        <span>Allow comments</span>
-        <input type="checkbox" id="comments" checked>
-    </div>
-
     <button class="primary" onclick="startLive()">
         START LIVE
     </button>
 
     <p class="note">
-        Camera and microphone permissions are required.
-        Private broadcasts require access control on the server.
+        Your browser will request camera and microphone permission
+        when you enter the broadcast.
     </p>
 </div>
 
-<div class="container hidden" id="viewer">
+<!-- VIEWER ENTRY SCREEN -->
 
-    <button class="back" onclick="goBack()">← Back</button>
-
-    <h2 id="liveTitle">Live Broadcast</h2>
-    <p class="subtitle" id="liveDescription"></p>
-
-    <p id="liveCategory"></p>
-    <p style="color:#25d6a2;margin-top:12px">
-        ● LIVE BROADCAST
+<div class="container hidden" id="viewerEntry">
+    <h2 id="viewerTitle">NexoApp Live Broadcast</h2>
+    <p class="subtitle" id="viewerDescription">
+        Join this live broadcast.
     </p>
 
-    <button class="primary" onclick="joinLive()">
+    <button class="primary" onclick="joinAsViewer()">
         JOIN LIVE
     </button>
 </div>
 
-<div id="meet" class="hidden"></div>
+<!-- VERTICAL LIVE BROADCAST SCREEN -->
+
+<div id="liveScreen" class="hidden">
+
+    <div class="broadcast-heading">
+        <h2 id="liveTitle">NexoApp Live</h2>
+        <p id="liveDescription"></p>
+    </div>
+
+    <div class="video-stage">
+        <div id="meet"></div>
+    </div>
+
+    <div class="viewer-info">
+        <span id="liveCategory">Religion & Ministry</span>
+        <span class="viewer-count" id="viewerCount">
+            ● LIVE
+        </span>
+    </div>
+
+    <div class="comments" id="commentsPanel">
+
+        <div class="comments-heading">
+            Live Comments
+        </div>
+
+        <div id="commentList">
+            <div class="comment">
+                <strong>NexoApp:</strong>
+                Welcome to the live broadcast.
+            </div>
+        </div>
+
+        <div class="comment-input" id="commentInput">
+            <input id="commentText"
+                   placeholder="Type a comment...">
+
+            <button class="send-button"
+                    onclick="sendComment()">SEND</button>
+        </div>
+    </div>
+
+    <div class="live-controls" id="hostControls">
+
+        <button class="control-button"
+                onclick="toggleMic()">
+            🎙 Mic
+        </button>
+
+        <button class="control-button"
+                onclick="toggleCamera()">
+            📷 Camera
+        </button>
+
+        <button class="control-button"
+                onclick="toggleComments()">
+            💬 Chat
+        </button>
+
+        <button class="control-button"
+                onclick="shareBroadcast()">
+            ↗ Share
+        </button>
+
+        <button class="end-button"
+                onclick="endLive()">
+            End Live
+        </button>
+
+    </div>
+
+    <div class="live-controls hidden" id="viewerControls">
+        <button class="control-button"
+                onclick="toggleComments()">
+            💬 Chat
+        </button>
+
+        <button class="control-button"
+                onclick="shareBroadcast()">
+            ↗ Share
+        </button>
+    </div>
+
+</div>
 
 <script>
 const JITSI_DOMAIN = "nexoapp-meet.duckdns.org";
 
-let cameraStream = null;
-let currentCamera = "user";
-let jitsiAPI = null;
-let broadcastRoom = "";
-let hostName = "NexoApp Host";
+let api = null;
+let isHost = false;
+let roomID = "";
+let broadcastData = {};
+let jitsiLoaded = false;
 
-const params = new URLSearchParams(window.location.search);
-const pageRole = params.get("role") || "host";
+const params = new URLSearchParams(location.search);
+const role = params.get("role");
 
-async function startCamera() {
-    try {
-        if (cameraStream) {
-            cameraStream.getTracks().forEach(track => track.stop());
-        }
+function loadJitsi(callback) {
 
-        cameraStream = await navigator.mediaDevices.getUserMedia({
-            video: { facingMode: currentCamera },
-            audio: false
-        });
-
-        document.getElementById("preview").srcObject = cameraStream;
-
-    } catch (error) {
-        alert("Unable to access camera. Please allow camera permission.");
+    if (jitsiLoaded) {
+        callback();
+        return;
     }
-}
 
-async function switchCamera() {
-    currentCamera =
-        currentCamera === "user" ? "environment" : "user";
+    const script = document.createElement("script");
 
-    await startCamera();
+    script.src = "https://" + JITSI_DOMAIN + "/external_api.js";
+
+    script.onload = function() {
+        jitsiLoaded = true;
+        callback();
+    };
+
+    script.onerror = function() {
+        alert("Cannot connect to NexoApp Live server.");
+    };
+
+    document.body.appendChild(script);
 }
 
 function createRoomID() {
@@ -283,134 +444,214 @@ function createRoomID() {
 }
 
 function startLive() {
-    const title = document.getElementById("title").value.trim();
+
+    const title =
+        document.getElementById("broadcastTitle").value.trim();
+
     const description =
-        document.getElementById("description").value.trim();
+        document.getElementById("broadcastDescription").value.trim();
 
     if (!title || !description) {
-        alert("Please enter your broadcast title and description.");
+        alert("Enter your broadcast title and description.");
         return;
     }
 
-    broadcastRoom = createRoomID();
+    roomID = createRoomID();
+    isHost = true;
 
-    const broadcast = {
+    broadcastData = {
         title: title,
         description: description,
         category: document.getElementById("category").value,
-        audience: document.getElementById("audience").value,
-        comments: document.getElementById("comments").checked,
-        room: broadcastRoom
+        audience: document.getElementById("audience").value
     };
 
-    sessionStorage.setItem(
-        "nexoBroadcast",
-        JSON.stringify(broadcast)
-    );
+    enterLive();
+}
 
-    if (cameraStream) {
-        cameraStream.getTracks().forEach(track => track.stop());
+function joinAsViewer() {
+
+    roomID = params.get("room");
+
+    if (!roomID) {
+        alert("Broadcast room not found.");
+        return;
     }
 
-    openJitsi(true);
+    isHost = false;
+
+    broadcastData = {
+        title: params.get("title") || "NexoApp Live Broadcast",
+        description: params.get("description") || "",
+        category: params.get("category") || "Live Broadcast"
+    };
+
+    enterLive();
 }
 
-function joinLive() {
-    openJitsi(false);
+function enterLive() {
+
+    document.getElementById("setupScreen").classList.add("hidden");
+    document.getElementById("viewerEntry").classList.add("hidden");
+    document.getElementById("liveScreen").classList.remove("hidden");
+
+    document.getElementById("liveTitle").textContent =
+        broadcastData.title;
+
+    document.getElementById("liveDescription").textContent =
+        broadcastData.description;
+
+    document.getElementById("liveCategory").textContent =
+        broadcastData.category;
+
+    document.getElementById("statusBadge").textContent = "● LIVE";
+
+    document.getElementById("hostControls").classList.toggle(
+        "hidden", !isHost
+    );
+
+    document.getElementById("viewerControls").classList.toggle(
+        "hidden", isHost
+    );
+
+    loadJitsi(connectToRoom);
 }
 
-function openJitsi(isHost) {
-    document.getElementById("setup").classList.add("hidden");
-    document.getElementById("viewer").classList.add("hidden");
-    document.getElementById("meet").classList.remove("hidden");
+function connectToRoom() {
 
-    const script = document.createElement("script");
-    script.src = "https://" + JITSI_DOMAIN + "/external_api.js";
+    api = new JitsiMeetExternalAPI(JITSI_DOMAIN, {
 
-    script.onload = function() {
-        const room = isHost
-            ? broadcastRoom
-            : params.get("room");
+        roomName: roomID,
 
-        if (!room) {
-            alert("Broadcast room is missing.");
-            return;
+        parentNode: document.getElementById("meet"),
+
+        userInfo: {
+            displayName: isHost ? "NexoApp Host" : "NexoApp Viewer"
+        },
+
+        configOverwrite: {
+            prejoinPageEnabled: false,
+            startWithAudioMuted: !isHost,
+            startWithVideoMuted: !isHost,
+            disableDeepLinking: true
+        },
+
+        interfaceConfigOverwrite: {
+            MOBILE_APP_PROMO: false,
+            SHOW_JITSI_WATERMARK: false,
+            SHOW_WATERMARK_FOR_GUESTS: false
         }
+    });
 
-        const api = new JitsiMeetExternalAPI(JITSI_DOMAIN, {
-            roomName: room,
-            parentNode: document.getElementById("meet"),
+    api.addEventListener("videoConferenceJoined", function() {
+        document.getElementById("viewerCount").textContent = "● LIVE";
+    });
 
-            userInfo: {
-                displayName: isHost ? hostName : "NexoApp Viewer"
-            },
+    api.addEventListener("readyToClose", function() {
+        finishScreen();
+    });
+}
 
-            configOverwrite: {
-                prejoinPageEnabled: false,
-                startWithAudioMuted: !isHost,
-                startWithVideoMuted: !isHost,
-                disableDeepLinking: true
-            },
+function toggleMic() {
+    if (api) {
+        api.executeCommand("toggleAudio");
+    }
+}
 
-            interfaceConfigOverwrite: {
-                MOBILE_APP_PROMO: false,
-                SHOW_JITSI_WATERMARK: false,
-                SHOW_WATERMARK_FOR_GUESTS: false,
-                TOOLBAR_BUTTONS: isHost
-                    ? ["microphone", "camera", "hangup"]
-                    : ["chat", "hangup"]
-            }
+function toggleCamera() {
+    if (api) {
+        api.executeCommand("toggleVideo");
+    }
+}
+
+function toggleComments() {
+    document.getElementById("commentsPanel").classList.toggle("hidden");
+}
+
+function sendComment() {
+
+    const input = document.getElementById("commentText");
+    const message = input.value.trim();
+
+    if (!message) return;
+
+    const item = document.createElement("div");
+    item.className = "comment";
+
+    const name = document.createElement("strong");
+    name.textContent = "You: ";
+
+    item.appendChild(name);
+    item.appendChild(document.createTextNode(message));
+
+    document.getElementById("commentList").appendChild(item);
+
+    input.value = "";
+
+    document.getElementById("commentList").scrollTop =
+        document.getElementById("commentList").scrollHeight;
+}
+
+function shareBroadcast() {
+
+    const url = new URL(location.href);
+
+    url.search = "";
+
+    url.searchParams.set("role", "viewer");
+    url.searchParams.set("room", roomID);
+    url.searchParams.set("title", broadcastData.title);
+    url.searchParams.set("description", broadcastData.description);
+    url.searchParams.set("category", broadcastData.category);
+
+    if (navigator.share) {
+        navigator.share({
+            title: broadcastData.title,
+            text: broadcastData.description,
+            url: url.toString()
         });
-
-        jitsiAPI = api;
-
-        if (isHost) {
-            const broadcast = JSON.parse(
-                sessionStorage.getItem("nexoBroadcast")
-            );
-
-            const shareURL =
-                window.location.origin +
-                window.location.pathname +
-                "?role=viewer&room=" +
-                encodeURIComponent(room);
-
-            console.log("Broadcast details:", broadcast);
-            console.log("Viewer link:", shareURL);
-        }
-    };
-
-    script.onerror = function() {
-        alert("Unable to connect to NexoApp Live server.");
-    };
-
-    document.body.appendChild(script);
-}
-
-function goBack() {
-    document.getElementById("viewer").classList.remove("hidden");
-    document.getElementById("meet").classList.add("hidden");
-}
-
-if (pageRole === "viewer") {
-    document.getElementById("setup").classList.add("hidden");
-    document.getElementById("viewer").classList.remove("hidden");
-
-    const room = params.get("room");
-    const broadcast = JSON.parse(
-        sessionStorage.getItem("nexoBroadcast") || "null"
-    );
-
-    if (broadcast && broadcast.room === room) {
-        document.getElementById("liveTitle").textContent =
-            broadcast.title;
-
-        document.getElementById("liveDescription").textContent =
-            broadcast.description;
-
-        document.getElementById("liveCategory").textContent =
-            broadcast.category;
+    } else {
+        navigator.clipboard.writeText(url.toString())
+            .then(() => alert("Viewer link copied."));
     }
+}
+
+function endLive() {
+
+    if (api) {
+        api.executeCommand("hangup");
+    }
+
+    finishScreen();
+}
+
+function finishScreen() {
+
+    if (api) {
+        api.dispose();
+        api = null;
+    }
+
+    document.getElementById("liveScreen").classList.add("hidden");
+    document.getElementById("statusBadge").textContent = "● ENDED";
+
+    if (isHost) {
+        document.getElementById("setupScreen").classList.remove("hidden");
+    } else {
+        document.getElementById("viewerEntry").classList.remove("hidden");
+    }
+}
+
+if (role === "viewer") {
+
+    document.getElementById("setupScreen").classList.add("hidden");
+    document.getElementById("viewerEntry").classList.remove("hidden");
+
+    document.getElementById("viewerTitle").textContent =
+        params.get("title") || "NexoApp Live Broadcast";
+
+    document.getElementById("viewerDescription").textContent =
+        params.get("description") || "Join this live broadcast.";
 }
 </script>
 
