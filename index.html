@@ -132,11 +132,18 @@ button {
     max-height: 430px;
     background: black;
     overflow: hidden;
+    position: relative;
 }
 
 #meet {
     width: 100%;
     height: 100%;
+}
+
+#meet iframe {
+    width: 100% !important;
+    height: 100% !important;
+    border: 0;
 }
 
 .viewer-info {
@@ -311,7 +318,7 @@ button {
 
     <div class="viewer-info">
         <span id="liveCategory">Religion & Ministry</span>
-        <span class="viewer-count" id="viewerCount">● LIVE</span>
+        <span class="viewer-count" id="viewerCount">● CONNECTING</span>
     </div>
 
     <div class="comments" id="commentsPanel">
@@ -336,13 +343,11 @@ button {
     </div>
 
     <div class="controls" id="hostControls">
-
         <button class="control" onclick="toggleMic()">🎙 MIC</button>
         <button class="control" onclick="toggleCamera()">📷 CAMERA</button>
         <button class="control" onclick="toggleComments()">💬 CHAT</button>
         <button class="control" onclick="shareLive()">↗ SHARE</button>
         <button class="end" onclick="endLive()">END LIVE</button>
-
     </div>
 
     <div class="controls hidden" id="viewerControls">
@@ -354,48 +359,67 @@ button {
 </div>
 
 <script>
+
 const JITSI_DOMAIN = "nexoapp-meet.duckdns.org";
 
 let api = null;
 let roomID = "";
 let isHost = false;
+let displayName = "";
 let broadcastData = {};
 let jitsiLoaded = false;
+let finishing = false;
 
 const params = new URLSearchParams(location.search);
 const pageRole = params.get("role");
 
+/* LOAD JITSI */
+
 function loadJitsi(callback) {
 
-    if (jitsiLoaded) {
+    if (typeof JitsiMeetExternalAPI !== "undefined") {
+        jitsiLoaded = true;
         callback();
         return;
     }
 
+    if (jitsiLoaded) {
+        return;
+    }
+
+    jitsiLoaded = true;
+
     const script = document.createElement("script");
+
     script.src = "https://" + JITSI_DOMAIN + "/external_api.js";
 
     script.onload = function() {
-        jitsiLoaded = true;
         callback();
     };
 
     script.onerror = function() {
+        jitsiLoaded = false;
         alert("Unable to connect to NexoApp Live server.");
     };
 
     document.body.appendChild(script);
 }
 
+/* CREATE ROOM */
+
 function createRoomID() {
+
     return "nexo-live-" +
         Date.now().toString(36) +
         Math.random().toString(36).substring(2, 7);
 }
 
+/* START LIVE */
+
 function startLive() {
 
     const title = document.getElementById("broadcastTitle").value.trim();
+
     const description = document.getElementById("broadcastDescription").value.trim();
 
     if (!title || !description) {
@@ -405,6 +429,9 @@ function startLive() {
 
     roomID = createRoomID();
     isHost = true;
+    finishing = false;
+
+    displayName = "NexoApp Host";
 
     broadcastData = {
         title: title,
@@ -416,6 +443,8 @@ function startLive() {
     enterLive();
 }
 
+/* JOIN LIVE */
+
 function joinLive() {
 
     roomID = params.get("room");
@@ -426,6 +455,9 @@ function joinLive() {
     }
 
     isHost = false;
+    finishing = false;
+
+    displayName = "NexoApp Viewer";
 
     broadcastData = {
         title: params.get("title") || "NexoApp Live",
@@ -436,28 +468,42 @@ function joinLive() {
     enterLive();
 }
 
+/* ENTER LIVE SCREEN */
+
 function enterLive() {
 
     document.getElementById("setupScreen").classList.add("hidden");
+
     document.getElementById("viewerScreen").classList.add("hidden");
+
     document.getElementById("liveScreen").classList.remove("hidden");
 
     document.getElementById("liveTitle").textContent = broadcastData.title;
+
     document.getElementById("liveDescription").textContent = broadcastData.description;
+
     document.getElementById("liveCategory").textContent = broadcastData.category;
 
     document.getElementById("hostControls").classList.toggle("hidden", !isHost);
+
     document.getElementById("viewerControls").classList.toggle("hidden", isHost);
 
-    document.getElementById("commentInput").classList.toggle(
-        "hidden", false
-    );
+    document.getElementById("commentInput").classList.remove("hidden");
+
+    document.getElementById("statusBadge").textContent = "CONNECTING";
+
+    document.getElementById("viewerCount").textContent = "● CONNECTING";
+
+    document.getElementById("meet").innerHTML = "";
 
     loadJitsi(connectToRoom);
 }
 
+/* CONNECT TO JITSI - UPDATED SETTINGS */
+
 function connectToRoom() {
 
+    const domain = JITSI_DOMAIN;
     const room = roomID;
 
     if (!room) {
@@ -465,104 +511,187 @@ function connectToRoom() {
         return;
     }
 
+    if (typeof JitsiMeetExternalAPI === "undefined") {
+        alert("Jitsi API has not loaded.");
+        return;
+    }
+
     const jitsiOptions = {
+
         roomName: room,
+
         parentNode: document.getElementById("meet"),
+
         width: "100%",
         height: "100%",
 
         userInfo: {
-            displayName: isHost ? "NexoApp Host" : "NexoApp Viewer"
+            displayName: displayName
         },
 
         configOverwrite: {
+
             prejoinPageEnabled: false,
+
+            prejoinConfig: {
+                enabled: false
+            },
+
             disableDeepLinking: true,
+
+            enableWelcomePage: false,
+
+            enableNoisyMicDetection: false,
+
             startWithAudioMuted: !isHost,
+
             startWithVideoMuted: !isHost,
-            enableWelcomePage: false
+
+            disableInviteFunctions: true,
+
+            hideConferenceSubject: true
         },
 
         interfaceConfigOverwrite: {
+
             MOBILE_APP_PROMO: false,
+
             SHOW_JITSI_WATERMARK: false,
+
             SHOW_WATERMARK_FOR_GUESTS: false,
-            TOOLBAR_BUTTONS: isHost
-                ? ["microphone", "camera", "hangup"]
-                : ["hangup"]
+
+            SHOW_BRAND_WATERMARK: false,
+
+            DISABLE_JOIN_LEAVE_NOTIFICATIONS: true,
+
+            TOOLBAR_BUTTONS: []
         }
     };
 
-    api = new JitsiMeetExternalAPI(
-        JITSI_DOMAIN,
-        jitsiOptions
-    );
+    api = new JitsiMeetExternalAPI(domain, jitsiOptions);
 
     api.addEventListener("videoConferenceJoined", function() {
+
         document.getElementById("statusBadge").textContent = "● LIVE";
+
         document.getElementById("viewerCount").textContent = "● LIVE";
+
+        console.log("NexoApp Live connected.");
+    });
+
+    api.addEventListener("videoConferenceLeft", function() {
+
+        finishLive();
     });
 
     api.addEventListener("readyToClose", function() {
+
         finishLive();
+    });
+
+    api.addEventListener("cameraError", function(error) {
+
+        console.log("Camera error:", error);
     });
 }
 
+/* HOST CONTROLS */
+
 function toggleMic() {
-    if (api) api.executeCommand("toggleAudio");
+
+    if (api && isHost) {
+        api.executeCommand("toggleAudio");
+    }
 }
 
 function toggleCamera() {
-    if (api) api.executeCommand("toggleVideo");
+
+    if (api && isHost) {
+        api.executeCommand("toggleVideo");
+    }
 }
 
+/* COMMENTS */
+
 function toggleComments() {
+
     document.getElementById("commentsPanel").classList.toggle("hidden");
 }
 
 function sendComment() {
 
     const input = document.getElementById("commentText");
+
     const message = input.value.trim();
 
     if (!message) return;
 
     const comment = document.createElement("div");
+
     comment.className = "comment";
 
     const username = document.createElement("strong");
+
     username.textContent = "You: ";
 
     comment.appendChild(username);
+
     comment.appendChild(document.createTextNode(message));
 
     document.getElementById("commentList").appendChild(comment);
 
     input.value = "";
+
+    const list = document.getElementById("commentList");
+
+    list.scrollTop = list.scrollHeight;
 }
+
+/* SHARE LIVE */
 
 function shareLive() {
 
     const url = new URL(location.href);
+
     url.search = "";
 
     url.searchParams.set("role", "viewer");
+
     url.searchParams.set("room", roomID);
+
     url.searchParams.set("title", broadcastData.title);
+
     url.searchParams.set("description", broadcastData.description);
+
     url.searchParams.set("category", broadcastData.category);
 
     if (navigator.share) {
+
         navigator.share({
             title: broadcastData.title,
             text: broadcastData.description,
             url: url.toString()
+        }).catch(function(error) {
+            console.log("Share cancelled:", error);
         });
-    } else {
+
+    } else if (navigator.clipboard && window.isSecureContext) {
+
         navigator.clipboard.writeText(url.toString())
-            .then(() => alert("Viewer link copied."));
+            .then(function() {
+                alert("Viewer link copied.");
+            })
+            .catch(function() {
+                prompt("Copy this viewer link:", url.toString());
+            });
+
+    } else {
+
+        prompt("Copy this viewer link:", url.toString());
     }
 }
+
+/* END LIVE */
 
 function endLive() {
 
@@ -573,26 +702,42 @@ function endLive() {
     finishLive();
 }
 
+/* FINISH SESSION */
+
 function finishLive() {
 
+    if (finishing) return;
+
+    finishing = true;
+
     if (api) {
-        api.dispose();
+        const oldApi = api;
         api = null;
+        oldApi.dispose();
     }
 
     document.getElementById("liveScreen").classList.add("hidden");
+
     document.getElementById("statusBadge").textContent = "ENDED";
 
+    document.getElementById("meet").innerHTML = "";
+
     if (isHost) {
+
         document.getElementById("setupScreen").classList.remove("hidden");
+
     } else {
+
         document.getElementById("viewerScreen").classList.remove("hidden");
     }
 }
 
+/* VIEWER LINK ENTRY */
+
 if (pageRole === "viewer") {
 
     document.getElementById("setupScreen").classList.add("hidden");
+
     document.getElementById("viewerScreen").classList.remove("hidden");
 
     document.getElementById("viewerTitle").textContent =
@@ -601,6 +746,7 @@ if (pageRole === "viewer") {
     document.getElementById("viewerDescription").textContent =
         params.get("description") || "Join this live broadcast.";
 }
+
 </script>
 
 </body>
