@@ -934,3 +934,28 @@ window.addEventListener("beforeunload", function() {
 
 </body>
 </html>
+<style>
+header{background:#4a0f9e}
+.logo{color:#fff}
+.primary-icon,.send-icon{background:linear-gradient(135deg,#0a62f0,#7a1fff);color:#fff}
+
+#liveScreen{position:fixed;inset:0;z-index:30;min-height:0;background:#000}
+.video-stage{position:absolute;inset:0;height:100%;min-height:0;max-height:none}
+#liveVideo{object-fit:cover}
+.viewer-info{position:absolute;top:10px;right:10px;z-index:2;gap:10px;padding:7px 12px;border-radius:20px;background:rgba(0,0,0,.55);color:#fff}
+.broadcast-info{position:absolute;top:56px;left:10px;max-width:80%;z-index:2;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#0a62f0,#7a1fff)}
+.broadcast-info p{color:#fff;margin-top:3px}
+
+.controls{position:absolute;right:10px;bottom:76px;z-index:3;flex-direction:column;padding:0;background:none}
+.controls .icon-btn{background:rgba(106,17,203,.85)}
+.controls .danger-icon,.controls .icon-btn.control-off{background:#ed1738}
+
+.comments{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;margin:0;min-height:0;background:none;overflow:visible}
+.comments-title{display:none}
+#commentList{min-height:0;max-height:28vh;margin-right:64px;padding:0}
+.comment{width:fit-content;max-width:100%;margin-bottom:8px;padding:8px 12px;border-radius:14px;background:rgba(0,0,0,.5)}
+.comment strong{color:#c9b8ff}
+.comment-input{border:0;padding:8px 0 0}
+.comment-input input{border:2px solid #9b6bff;border-radius:26px;background:rgba(0,0,0,.6)}
+#liveMessage{position:absolute;top:150px;left:10px;right:10px;z-index:4}
+</style>
