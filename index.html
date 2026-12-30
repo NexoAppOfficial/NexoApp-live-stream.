@@ -738,13 +738,11 @@ async function sendComment() {
             throw new Error("No live broadcast is open.");
         }
 
-        const displayName = (
-    params.get("name") ||
-    currentUser?.user_metadata?.full_name ||
-    currentUser?.user_metadata?.name ||
-    currentUser?.user_metadata?.username ||
-    "NexoApp Member"
-).trim();
+        const displayName =
+            currentUser.user_metadata?.full_name ||
+            currentUser.user_metadata?.username ||
+            currentUser.email ||
+            "NexoApp Member";
 
         const { error } = await supabaseClient
             .from("live_comments")
@@ -936,6 +934,7 @@ window.addEventListener("beforeunload", function() {
 
 </body>
 </html>
+
 <style>
 header{background:#4a0f9e}
 .logo{color:#fff}
