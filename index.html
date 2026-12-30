@@ -739,10 +739,11 @@ async function sendComment() {
         }
 
         const displayName =
-            currentUser.user_metadata?.full_name ||
-            currentUser.user_metadata?.username ||
-            currentUser.email ||
-            "NexoApp Member";
+    params.get("name") ||
+    currentUser.user_metadata?.full_name ||
+    currentUser.user_metadata?.name ||
+    currentUser.user_metadata?.username ||
+    "NexoApp Member";
 
         const { error } = await supabaseClient
             .from("live_comments")
