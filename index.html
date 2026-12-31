@@ -1428,5 +1428,24 @@ window.addEventListener("beforeunload", function() {
 })();
 </script>
 
+<script>
+setInterval(async () => {
+  if (isHost || !roomID || !reader) return;
+  const room = roomID;
+
+  const { data, error } = await supabaseClient
+    .from("live_streams")
+    .select("status")
+    .eq("room_id", room)
+    .maybeSingle();
+
+  if (error || roomID !== room || data?.status === "live") return;
+
+  leaveLive();
+  setStatus("ENDED");
+  showMessage("viewerMessage", "The host has ended this live.", true);
+}, 3000);
+</script>
+
 </body>
 </html>
