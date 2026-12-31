@@ -1447,5 +1447,41 @@ setInterval(async () => {
 }, 3000);
 </script>
 
+<script>
+function float(icon) {
+  for (let i = 0; i < 6; i++) {
+    const el = document.createElement("div");
+    const size = 30 + Math.random() * 18;
+
+    el.textContent = icon;
+
+    el.style.cssText =
+      "position:absolute;bottom:90px;z-index:6;display:flex;align-items:center;justify-content:center;border-radius:50%;pointer-events:none;box-shadow:0 2px 8px #0006" +
+      ";width:" + size + "px;height:" + size + "px;font-size:" + size * 0.55 + "px" +
+      ";right:" + (65 + Math.random() * 50) + "px" +
+      ";background:" + (icon === "👍" ? "#1877f2" : "#fff");
+
+    live.appendChild(el);
+
+    const sway = Math.random() * 60 - 30;
+
+    el.animate(
+      [
+        { transform: "translate(0,0) scale(.3)", opacity: 0 },
+        { transform: "translate(" + sway + "px,-12vh) scale(1.1)", opacity: 1, offset: 0.25 },
+        { transform: "translate(" + -sway + "px,-30vh) scale(1)", opacity: 0.9, offset: 0.65 },
+        { transform: "translate(" + sway + "px,-48vh) scale(.8)", opacity: 0 }
+      ],
+      {
+        duration: 2000 + Math.random() * 900,
+        delay: i * 120,
+        easing: "ease-out",
+        fill: "both"
+      }
+    ).onfinish = () => el.remove();
+  }
+}
+</script>
+
 </body>
 </html>
