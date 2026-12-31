@@ -1111,5 +1111,267 @@ window.addEventListener("beforeunload", function() {
 });
 </script>
 
+
+<script>
+(() => {
+  // Preserve the existing comment sender
+  const realSend = sendComment;
+
+  sendComment = () => {
+    if (currentUser) {
+      const m = currentUser.user_metadata || {};
+      const name =
+        params.get("name") ||
+        m.full_name ||
+        m.name ||
+        m.username ||
+        "NexoApp Member";
+
+      currentUser.user_metadata = { ...m, full_name: name };
+    }
+    return realSend();
+  };
+
+  let room = "";
+  let client = null;
+  let channel = null;
+  let hostId = "";
+  let timer = null;
+  let ready = false;
+  let joining = false;
+
+  const info = document.querySelector(".viewer-info");
+  const live = document.getElementById("liveScreen");
+
+  // Viewer count
+  const count = document.createElement("span");
+  count.style.cssText =
+    "display:inline-block;margin-left:8px;cursor:pointer;font-weight:bold";
+  info.appendChild(count);
+
+  // Join notification
+  const toast = document.createElement("div");
+  toast.style.cssText =
+    "position:absolute;top:220px;left:10px;z-index:4;padding:8px 12px;border-radius:14px;background:#6a11cb;color:white;display:none";
+  live.appendChild(toast);
+
+  // Viewer list
+  const box = document.createElement("div");
+  box.className = "hidden";
+  box.style.cssText =
+    "position:absolute;top:56px;right:10px;z-index:5;width:220px;max-height:45vh;overflow-y:auto;padding:12px;border-radius:14px;background:#4a0f9e;color:white;line-height:2;white-space:pre-line";
+  live.appendChild(box);
+
+  function getViewers() {
+    if (!channel) return [];
+
+    return Object.values(channel.presenceState())
+      .flat()
+      .filter(p => !p.host);
+  }
+
+  function renderViewers() {
+    const people = getViewers();
+
+    count.textContent = "👁 " + people.length;
+
+    box.textContent =
+      "Watching now\n" +
+      (people.map(p => p.name || "Guest").join("\n") ||
+      "No viewers yet");
+  }
+
+  // Host can open and close viewer list
+  count.addEventListener("click", () => {
+    if (!isHost) return;
+
+    renderViewers();
+    box.classList.toggle("hidden");
+  });
+
+  // Mark host comments
+  function markHost() {
+    if (!hostId) return;
+
+    document.querySelectorAll(".comment[data-user]").forEach(el => {
+      if (
+        el.dataset.user === hostId &&
+        !el.dataset.host
+      ) {
+        el.dataset.host = "1";
+
+        const tag = document.createElement("b");
+        tag.textContent = "HOST ";
+        tag.style.color = "#ffd54a";
+
+        el.prepend(tag);
+      }
+    });
+  }
+
+  // Preserve original comment renderer
+  const originalAddComment = addCommentToScreen;
+
+  addCommentToScreen = item => {
+    originalAddComment(item);
+
+    if (!item || !item.id) return;
+
+    const el = document.querySelector(
+      '[data-comment-id="' + item.id + '"]'
+    );
+
+    if (el && item.user_id) {
+      el.dataset.user = item.user_id;
+      markHost();
+    }
+  };
+
+  // Load comments
+  loadComments = async () => {
+    const list = document.getElementById("commentList");
+
+    if (!list || !roomID) return;
+
+    const { data, error } = await supabaseClient
+      .from("live_comments")
+      .select("id,user_id,display_name,body,created_at")
+      .eq("room_id", roomID)
+      .order("created_at", { ascending: true })
+      .limit(100);
+
+    list.innerHTML = "";
+
+    if (error) {
+      list.innerHTML =
+        '<div class="empty-comments">Comments are not available yet.</div>';
+      return;
+    }
+
+    if (!data || data.length === 0) {
+      list.innerHTML =
+        '<div class="empty-comments">Be the first to comment.</div>';
+      return;
+    }
+
+    data.forEach(addCommentToScreen);
+    markHost();
+  };
+
+  // Connect to live room presence
+  async function join() {
+    if (joining) return;
+    joining = true;
+
+    try {
+      if (channel && client) {
+        await client.removeChannel(channel);
+      }
+
+      channel = null;
+      hostId = "";
+      ready = false;
+
+      toast.style.display = "none";
+      box.classList.add("hidden");
+
+      room = roomID;
+      client = supabaseClient;
+
+      renderViewers();
+
+      if (!room || !client) return;
+
+      const ch = client.channel("live-room-" + room);
+      channel = ch;
+
+      ch.on("presence", { event: "sync" }, () => {
+        renderViewers();
+
+        if (!ready) {
+          ready = true;
+        }
+      });
+
+      ch.on("presence", { event: "join" }, ({ newPresences }) => {
+        if (!ready) return;
+
+        const joined = newPresences
+          .filter(p => !p.host)
+          .map(p => p.name || "Guest");
+
+        if (!joined.length) return;
+
+        toast.textContent =
+          joined.join(", ") + " joined the live";
+
+        toast.style.display = "block";
+
+        clearTimeout(timer);
+
+        timer = setTimeout(() => {
+          toast.style.display = "none";
+        }, 3000);
+
+        renderViewers();
+      });
+
+      ch.on("presence", { event: "leave" }, () => {
+        renderViewers();
+      });
+
+      ch.subscribe(async status => {
+        if (status !== "SUBSCRIBED") return;
+
+        const metadata = currentUser?.user_metadata || {};
+
+        const displayName =
+          params.get("name") ||
+          metadata.full_name ||
+          metadata.name ||
+          metadata.username ||
+          "Member";
+
+        await ch.track({
+          host: !!isHost,
+          name: currentUser ? displayName : "Guest",
+          user_id: currentUser?.id || null
+        });
+
+        renderViewers();
+      });
+
+      if (isHost && currentUser) {
+        hostId = currentUser.id;
+      } else {
+        const { data } = await client
+          .from("live_streams")
+          .select("host_id")
+          .eq("room_id", room)
+          .maybeSingle();
+
+        hostId = data?.host_id || "";
+      }
+
+      markHost();
+
+    } finally {
+      joining = false;
+    }
+  }
+
+  // Detect room or Supabase client changes
+  setInterval(() => {
+    if (
+      roomID !== room ||
+      supabaseClient !== client
+    ) {
+      join();
+    }
+  }, 1000);
+
+})();
+</script>
+
 </body>
 </html>
