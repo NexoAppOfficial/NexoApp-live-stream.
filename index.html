@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -25,63 +24,18 @@ button{border:0;cursor:pointer;color:white}
 button:disabled{opacity:.5;cursor:not-allowed}
 
 .button-row{display:flex;justify-content:center;margin-top:20px}
-
-.go-live-button,.join-live-button{
-    width:100%;
-    padding:16px;
-    border-radius:12px;
-    background:linear-gradient(135deg,#0a62f0,#7a1fff);
-    color:#fff;
-    font-size:17px;
-    font-weight:bold;
-    letter-spacing:1px;
-}
+.go-live-button,.join-live-button{width:100%;padding:16px;border-radius:12px;background:linear-gradient(135deg,#0a62f0,#7a1fff);color:#fff;font-size:17px;font-weight:bold;letter-spacing:1px}
 .go-live-button:active,.join-live-button:active{transform:scale(.98)}
+.join-live-button{max-width:240px}
 
-.join-live-button{
-    max-width:240px;
-}
-
-.action-button{
-    width:48px;
-    height:48px;
-    min-height:48px;
-    padding:0;
-    border-radius:50%;
-    background:rgba(38,54,80,.95);
-    color:white;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    box-shadow:0 2px 8px #0008;
-    flex-shrink:0;
-}
+.action-button{width:48px;height:48px;min-height:48px;padding:0;border-radius:50%;background:rgba(38,54,80,.95);color:white;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 8px #0008;flex-shrink:0}
 .action-button:active{transform:scale(.92)}
 .action-button.primary{background:linear-gradient(135deg,#0a62f0,#7a1fff)}
 .action-button.danger{background:#ed1738}
 .action-button.off{background:#ed1738}
+.action-button svg,.comment-input button svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 
-.action-button svg,.comment-input button svg{
-    width:22px;
-    height:22px;
-    fill:none;
-    stroke:currentColor;
-    stroke-width:2;
-    stroke-linecap:round;
-    stroke-linejoin:round;
-}
-
-.controls{
-    position:absolute;
-    right:10px;
-    bottom:76px;
-    z-index:3;
-    display:flex;
-    flex-direction:column;
-    align-items:center;
-    gap:10px;
-    width:52px;
-}
+.controls{position:absolute;right:10px;bottom:76px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:10px;width:52px}
 
 .note{color:#aab6ca;font-size:12px;line-height:1.5;margin-top:12px}
 .message{padding:12px;border-radius:9px;background:#142139;color:#dce5f3;margin:12px 0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
@@ -106,20 +60,35 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .comment strong{color:#c9b8ff}
 .comment-input{display:flex;align-items:center;gap:8px;padding:8px 0 0}
 .comment-input input{min-width:0;flex:1;border:2px solid #9b6bff;border-radius:26px;background:rgba(0,0,0,.75);padding:11px}
-.comment-input button{
-    width:44px;
-    height:44px;
-    min-width:44px;
-    padding:0;
-    border-radius:50%;
-    background:#6a11cb;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-}
+.comment-input button{width:44px;height:44px;min-width:44px;padding:0;border-radius:50%;background:#6a11cb;display:flex;align-items:center;justify-content:center}
 .comment-input button svg{width:21px;height:21px}
 .empty-comments{color:#d1d7e3;font-size:13px}
 #liveMessage{position:absolute;top:150px;left:10px;right:10px;z-index:4}
+
+/* VIEWER REACTION BUTTONS */
+.reaction-bar{
+  position:absolute;
+  left:10px;
+  bottom:86px;
+  z-index:5;
+  display:flex;
+  align-items:center;
+  gap:7px;
+  padding:7px;
+  border-radius:25px;
+  background:rgba(0,0,0,.58);
+}
+.reaction-button{
+  width:38px;
+  height:38px;
+  border-radius:50%;
+  background:rgba(255,255,255,.15);
+  font-size:21px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+.reaction-button:active{transform:scale(.85)}
 
 @media(max-width:400px){
 .viewer-info{gap:6px;font-size:10px;padding:7px 9px}
@@ -127,6 +96,8 @@ button:disabled{opacity:.5;cursor:not-allowed}
 .action-button{width:44px;height:44px;min-height:44px}
 .action-button svg{width:20px;height:20px}
 #commentList{margin-right:55px}
+.reaction-bar{left:6px;bottom:72px;gap:4px;padding:5px}
+.reaction-button{width:34px;height:34px;font-size:19px}
 }
 </style>
 </head>
@@ -134,165 +105,173 @@ button:disabled{opacity:.5;cursor:not-allowed}
 <body>
 
 <header>
-<div class="logo">NEXOAPP LIVE</div>
-<div class="badge" id="statusBadge">READY</div>
+  <div class="logo">NEXOAPP LIVE</div>
+  <div class="badge" id="statusBadge">READY</div>
 </header>
 
 <!-- HOST SETUP -->
 <div class="container" id="setupScreen">
-<h2>Create a Live Broadcast</h2>
-<p class="subtitle">Share your message with people around the world.</p>
+  <h2>Create a Live Broadcast</h2>
+  <p class="subtitle">Share your message with people around the world.</p>
 
-<label for="broadcastTitle">Broadcast Title</label>
-<input id="broadcastTitle" placeholder="Enter broadcast title" maxlength="100">
+  <label for="broadcastTitle">Broadcast Title</label>
+  <input id="broadcastTitle" placeholder="Enter broadcast title" maxlength="100">
 
-<label for="broadcastDescription">Description</label>
-<textarea id="broadcastDescription" placeholder="Describe your broadcast" maxlength="500"></textarea>
+  <label for="broadcastDescription">Description</label>
+  <textarea id="broadcastDescription" placeholder="Describe your broadcast" maxlength="500"></textarea>
 
-<label for="category">Category</label>
-<select id="category">
-<option>Religion & Ministry</option>
-<option>Education</option>
-<option>Music</option>
-<option>Entertainment</option>
-<option>News</option>
-<option>General</option>
-</select>
+  <label for="category">Category</label>
+  <select id="category">
+    <option>Religion & Ministry</option>
+    <option>Education</option>
+    <option>Music</option>
+    <option>Entertainment</option>
+    <option>News</option>
+    <option>General</option>
+  </select>
 
-<label for="audience">Audience</label>
-<select id="audience">
-<option value="public">Public</option>
-<option value="private">Private</option>
-</select>
+  <label for="audience">Audience</label>
+  <select id="audience">
+    <option value="public">Public</option>
+    <option value="private">Private</option>
+  </select>
 
-<div class="button-row">
-<button class="go-live-button" id="startLiveButton" onclick="startLive()">START LIVE</button>
-</div>
+  <div class="button-row">
+    <button class="go-live-button" id="startLiveButton" onclick="startLive()">START LIVE</button>
+  </div>
 
-<p class="note">Camera and microphone permissions are required to broadcast.</p>
-<div id="setupMessage" class="message hidden"></div>
+  <p class="note">Camera and microphone permissions are required to broadcast.</p>
+  <div id="setupMessage" class="message hidden"></div>
 </div>
 
 <!-- VIEWER ENTRY -->
 <div class="container hidden" id="viewerScreen">
-<h2 id="viewerTitle">NexoApp Live</h2>
-<p class="subtitle" id="viewerDescription">Join this broadcast.</p>
+  <h2 id="viewerTitle">NexoApp Live</h2>
+  <p class="subtitle" id="viewerDescription">Join this broadcast.</p>
 
-<div class="button-row">
-<button class="join-live-button" onclick="joinLive()">JOIN LIVE</button>
-</div>
+  <div class="button-row">
+    <button class="join-live-button" onclick="joinLive()">JOIN LIVE</button>
+  </div>
 
-<div id="viewerMessage" class="message hidden"></div>
+  <div id="viewerMessage" class="message hidden"></div>
 </div>
 
 <!-- LIVE SESSION -->
 <div id="liveScreen" class="hidden">
 
-<div class="video-stage">
-<video id="liveVideo" autoplay playsinline></video>
-<div class="live-label" id="liveLabel">LIVE</div>
-</div>
+  <div class="video-stage">
+    <video id="liveVideo" autoplay playsinline></video>
+    <div class="live-label" id="liveLabel">LIVE</div>
+  </div>
 
-<div class="broadcast-info">
-<h2 id="liveTitle">NexoApp Live</h2>
-<p id="liveDescription"></p>
-</div>
+  <div class="broadcast-info">
+    <h2 id="liveTitle">NexoApp Live</h2>
+    <p id="liveDescription"></p>
+  </div>
 
-<div class="viewer-info">
-<span id="liveCategory">Religion & Ministry</span>
-<span id="liveTimer">00:00:00</span>
-<span class="viewer-count" id="viewerCount">● CONNECTING</span>
-</div>
+  <div class="viewer-info">
+    <span id="liveCategory">Religion & Ministry</span>
+    <span id="liveTimer">00:00:00</span>
+    <span class="viewer-count" id="viewerCount">● CONNECTING</span>
+  </div>
 
-<div class="comments" id="commentsPanel">
-<div class="comments-title">Live Comments</div>
+  <div class="comments" id="commentsPanel">
+    <div class="comments-title">Live Comments</div>
 
-<div id="commentList">
-<div class="empty-comments">Welcome to NexoApp Live.</div>
-</div>
+    <div id="commentList">
+      <div class="empty-comments">Welcome to NexoApp Live.</div>
+    </div>
 
-<div class="comment-input" id="commentInput">
-<input id="commentText" placeholder="Sign in through NexoApp to comment..." maxlength="500">
+    <div class="comment-input" id="commentInput">
+      <input id="commentText" placeholder="Sign in through NexoApp to comment..." maxlength="500">
 
-<button id="sendCommentButton" onclick="sendComment()" title="Send comment" aria-label="Send comment">
-<svg viewBox="0 0 24 24">
-<path d="m22 2-7 20-4-9-9-4Z"/>
-<path d="M22 2 11 13"/>
-</svg>
-</button>
-</div>
-</div>
+      <button id="sendCommentButton" onclick="sendComment()" title="Send comment" aria-label="Send comment">
+        <svg viewBox="0 0 24 24">
+          <path d="m22 2-7 20-4-9-9-4Z"/>
+          <path d="M22 2 11 13"/>
+        </svg>
+      </button>
+    </div>
+  </div>
 
-<!-- HOST CONTROLS -->
-<div class="controls hidden" id="hostControls">
+  <!-- HOST CONTROLS -->
+  <div class="controls hidden" id="hostControls">
 
-<button class="action-button" id="micButton" onclick="toggleMic()" title="Mute microphone" aria-label="Mute microphone">
-<svg viewBox="0 0 24 24">
-<rect x="9" y="2" width="6" height="12" rx="3"/>
-<path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
-<path d="M12 19v3M8 22h8"/>
-</svg>
-</button>
+    <button class="action-button" id="micButton" onclick="toggleMic()" title="Mute microphone" aria-label="Mute microphone">
+      <svg viewBox="0 0 24 24">
+        <rect x="9" y="2" width="6" height="12" rx="3"/>
+        <path d="M5 10v2a7 7 0 0 0 14 0v-2"/>
+        <path d="M12 19v3M8 22h8"/>
+      </svg>
+    </button>
 
-<button class="action-button" id="cameraButton" onclick="toggleCamera()" title="Turn camera off" aria-label="Turn camera off">
-<svg viewBox="0 0 24 24">
-<rect x="3" y="6" width="13" height="12" rx="2"/>
-<path d="m16 10 5-3v10l-5-3"/>
-</svg>
-</button>
+    <button class="action-button" id="cameraButton" onclick="toggleCamera()" title="Turn camera off" aria-label="Turn camera off">
+      <svg viewBox="0 0 24 24">
+        <rect x="3" y="6" width="13" height="12" rx="2"/>
+        <path d="m16 10 5-3v10l-5-3"/>
+      </svg>
+    </button>
 
-<button class="action-button" id="hostCommentsButton" onclick="toggleComments()" title="Hide comments" aria-label="Hide comments">
-<svg viewBox="0 0 24 24">
-<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8z"/>
-</svg>
-</button>
+    <button class="action-button" id="hostCommentsButton" onclick="toggleComments()" title="Hide comments" aria-label="Hide comments">
+      <svg viewBox="0 0 24 24">
+        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8z"/>
+      </svg>
+    </button>
 
-<button class="action-button" onclick="shareLive()" title="Share live" aria-label="Share live">
-<svg viewBox="0 0 24 24">
-<circle cx="18" cy="5" r="3"/>
-<circle cx="6" cy="12" r="3"/>
-<circle cx="18" cy="19" r="3"/>
-<path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>
-</svg>
-</button>
+    <button class="action-button" onclick="shareLive()" title="Share live" aria-label="Share live">
+      <svg viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="3"/>
+        <circle cx="6" cy="12" r="3"/>
+        <circle cx="18" cy="19" r="3"/>
+        <path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>
+      </svg>
+    </button>
 
-<button class="action-button danger" onclick="endLive()" title="End live" aria-label="End live">
-<svg viewBox="0 0 24 24">
-<rect x="5" y="5" width="14" height="14" rx="2"/>
-</svg>
-</button>
+    <button class="action-button danger" onclick="endLive()" title="End live" aria-label="End live">
+      <svg viewBox="0 0 24 24">
+        <rect x="5" y="5" width="14" height="14" rx="2"/>
+      </svg>
+    </button>
+  </div>
 
-</div>
+  <!-- VIEWER CONTROLS -->
+  <div class="controls hidden" id="viewerControls">
 
-<!-- VIEWER CONTROLS -->
-<div class="controls hidden" id="viewerControls">
+    <button class="action-button" id="viewerCommentsButton" onclick="toggleComments()" title="Hide comments" aria-label="Hide comments">
+      <svg viewBox="0 0 24 24">
+        <path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8z"/>
+      </svg>
+    </button>
 
-<button class="action-button" id="viewerCommentsButton" onclick="toggleComments()" title="Hide comments" aria-label="Hide comments">
-<svg viewBox="0 0 24 24">
-<path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5 9 9 0 0 1-4-.9L3 21l1.9-5.5a9 9 0 0 1-.9-4A8.5 8.5 0 0 1 12.5 3h.5a8.5 8.5 0 0 1 8 8z"/>
-</svg>
-</button>
+    <button class="action-button" onclick="shareLive()" title="Share live" aria-label="Share live">
+      <svg viewBox="0 0 24 24">
+        <circle cx="18" cy="5" r="3"/>
+        <circle cx="6" cy="12" r="3"/>
+        <circle cx="18" cy="19" r="3"/>
+        <path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>
+      </svg>
+    </button>
 
-<button class="action-button" onclick="shareLive()" title="Share live" aria-label="Share live">
-<svg viewBox="0 0 24 24">
-<circle cx="18" cy="5" r="3"/>
-<circle cx="6" cy="12" r="3"/>
-<circle cx="18" cy="19" r="3"/>
-<path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>
-</svg>
-</button>
+    <button class="action-button danger" onclick="leaveLive()" title="Leave live" aria-label="Leave live">
+      <svg viewBox="0 0 24 24">
+        <path d="M10 17l5-5-5-5"/>
+        <path d="M15 12H3"/>
+        <path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"/>
+      </svg>
+    </button>
+  </div>
 
-<button class="action-button danger" onclick="leaveLive()" title="Leave live" aria-label="Leave live">
-<svg viewBox="0 0 24 24">
-<path d="M10 17l5-5-5-5"/>
-<path d="M15 12H3"/>
-<path d="M12 3h6a3 3 0 0 1 3 3v12a3 3 0 0 1-3 3h-6"/>
-</svg>
-</button>
+  <!-- VIEWER REACTIONS -->
+  <div class="reaction-bar hidden" id="reactionBar">
+    <button class="reaction-button" onclick="nexoSendReaction('👍')" title="Like" aria-label="Like">👍</button>
+    <button class="reaction-button" onclick="nexoSendReaction('❤️')" title="Love" aria-label="Love">❤️</button>
+    <button class="reaction-button" onclick="nexoSendReaction('😂')" title="Laugh" aria-label="Laugh">😂</button>
+    <button class="reaction-button" onclick="nexoSendReaction('😮')" title="Wow" aria-label="Wow">😮</button>
+    <button class="reaction-button" onclick="nexoSendReaction('👏')" title="Clap" aria-label="Clap">👏</button>
+    <button class="reaction-button" onclick="nexoSendReaction('🔥')" title="Fire" aria-label="Fire">🔥</button>
+  </div>
 
-</div>
-
-<div id="liveMessage" class="message hidden"></div>
+  <div id="liveMessage" class="message hidden"></div>
 </div>
 
 <!-- LIBRARIES -->
@@ -311,7 +290,6 @@ const LIVE_SERVER = "https://nexoapp-live.duckdns.org:9443";
 let accessToken = "";
 let supabaseClient = null;
 let currentUser = null;
-
 let roomID = "";
 let isHost = false;
 let broadcastData = {};
@@ -323,7 +301,6 @@ let finishing = false;
 let micEnabled = true;
 let cameraEnabled = true;
 let commentsVisible = true;
-
 let liveTimerInterval = null;
 let liveStartTime = null;
 
@@ -332,773 +309,716 @@ const pageRole = params.get("role");
 
 /* SUPABASE CLIENT */
 function createSupabaseClient(token = "") {
-    const headers = token ? { Authorization: "Bearer " + token } : {};
+  const headers = token ? { Authorization: "Bearer " + token } : {};
 
-    return window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_KEY,
-        {
-            global: { headers },
-            auth: {
-                persistSession: false,
-                autoRefreshToken: false,
-                detectSessionInUrl: false
-            }
-        }
-    );
+  return window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY,
+    {
+      global: { headers },
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false
+      }
+    }
+  );
 }
 
 supabaseClient = createSupabaseClient();
 
 /* MESSAGES */
 function showMessage(id, message, isError = false) {
-    const el = document.getElementById(id);
-    if (!el) return;
+  const el = document.getElementById(id);
+  if (!el) return;
 
-    el.textContent = message;
-    el.classList.remove("hidden", "error", "success");
-    el.classList.add(isError ? "error" : "success");
+  el.textContent = message;
+  el.classList.remove("hidden", "error", "success");
+  el.classList.add(isError ? "error" : "success");
 
-    clearTimeout(el.hideTimer);
-    if (!isError) {
-        el.hideTimer = setTimeout(() => el.classList.add("hidden"), 3000);
-    }
+  clearTimeout(el.hideTimer);
+  if (!isError) {
+    el.hideTimer = setTimeout(() => el.classList.add("hidden"), 3000);
+  }
 }
 
 function hideMessage(id) {
-    const el = document.getElementById(id);
-    if (!el) return;
-    clearTimeout(el.hideTimer);
-    el.classList.add("hidden");
+  const el = document.getElementById(id);
+  if (!el) return;
+  clearTimeout(el.hideTimer);
+  el.classList.add("hidden");
 }
 
 function setStatus(text) {
-    document.getElementById("statusBadge").textContent = text;
+  document.getElementById("statusBadge").textContent = text;
 }
 
-/* ICON CONTROL LABELS */
 function setControlLabel(id, label) {
-    const button = document.getElementById(id);
-    if (!button) return;
-    button.title = label;
-    button.setAttribute("aria-label", label);
+  const button = document.getElementById(id);
+  if (!button) return;
+  button.title = label;
+  button.setAttribute("aria-label", label);
 }
 
-/* START BUTTON STATE */
 function setStartButtonBusy(busy) {
-    const button = document.getElementById("startLiveButton");
-    button.disabled = busy;
-    button.textContent = busy ? "STARTING..." : "START LIVE";
+  const button = document.getElementById("startLiveButton");
+  button.disabled = busy;
+  button.textContent = busy ? "STARTING..." : "START LIVE";
 }
 
 /* BROADCAST TIMER */
 function startLiveTimer(startTime = Date.now()) {
-    if (liveTimerInterval) {
-        clearInterval(liveTimerInterval);
-        liveTimerInterval = null;
-    }
+  if (liveTimerInterval) clearInterval(liveTimerInterval);
 
-    const parsedTime = typeof startTime === "number"
-        ? startTime
-        : new Date(startTime).getTime();
+  const parsedTime = typeof startTime === "number"
+    ? startTime
+    : new Date(startTime).getTime();
 
-    liveStartTime = Number.isFinite(parsedTime) && parsedTime > 0
-        ? parsedTime
-        : Date.now();
+  liveStartTime = Number.isFinite(parsedTime) && parsedTime > 0
+    ? parsedTime
+    : Date.now();
 
-    function updateTimer() {
-        if (!liveStartTime) return;
+  function updateTimer() {
+    if (!liveStartTime) return;
 
-        const elapsed = Math.max(
-            0,
-            Math.floor((Date.now() - liveStartTime) / 1000)
-        );
+    const elapsed = Math.max(0, Math.floor((Date.now() - liveStartTime) / 1000));
+    const hours = String(Math.floor(elapsed / 3600)).padStart(2, "0");
+    const minutes = String(Math.floor((elapsed % 3600) / 60)).padStart(2, "0");
+    const seconds = String(elapsed % 60).padStart(2, "0");
 
-        const hours = String(Math.floor(elapsed / 3600)).padStart(2, "0");
-        const minutes = String(Math.floor((elapsed % 3600) / 60)).padStart(2, "0");
-        const seconds = String(elapsed % 60).padStart(2, "0");
+    document.getElementById("liveTimer").textContent =
+      hours + ":" + minutes + ":" + seconds;
+  }
 
-        document.getElementById("liveTimer").textContent =
-            hours + ":" + minutes + ":" + seconds;
-    }
-
-    updateTimer();
-    liveTimerInterval = setInterval(updateTimer, 1000);
+  updateTimer();
+  liveTimerInterval = setInterval(updateTimer, 1000);
 }
 
 function stopLiveTimer() {
-    if (liveTimerInterval) {
-        clearInterval(liveTimerInterval);
-        liveTimerInterval = null;
-    }
+  if (liveTimerInterval) {
+    clearInterval(liveTimerInterval);
+    liveTimerInterval = null;
+  }
 
-    liveStartTime = null;
-    document.getElementById("liveTimer").textContent = "00:00:00";
+  liveStartTime = null;
+  document.getElementById("liveTimer").textContent = "00:00:00";
 }
 
 /* RECEIVE TOKEN FROM KODULAR */
 window.nexoSetAccessToken = async function(token) {
-    if (typeof token !== "string" || !token.trim()) {
-        accessToken = "";
-        currentUser = null;
+  if (typeof token !== "string" || !token.trim()) {
+    accessToken = "";
+    currentUser = null;
 
-        if (realtimeChannel && supabaseClient) {
-            await supabaseClient.removeChannel(realtimeChannel);
-            realtimeChannel = null;
-        }
-
-        supabaseClient = createSupabaseClient();
-        updateCommentAccess();
-        return;
+    if (realtimeChannel && supabaseClient) {
+      await supabaseClient.removeChannel(realtimeChannel);
+      realtimeChannel = null;
     }
 
-    accessToken = token.trim();
+    supabaseClient = createSupabaseClient();
+    updateCommentAccess();
+    return;
+  }
 
-    try {
-        if (realtimeChannel && supabaseClient) {
-            await supabaseClient.removeChannel(realtimeChannel);
-            realtimeChannel = null;
-        }
+  accessToken = token.trim();
 
-        supabaseClient = createSupabaseClient(accessToken);
-        await supabaseClient.realtime.setAuth(accessToken);
-
-        const { data, error } = await supabaseClient.auth.getUser(accessToken);
-
-        if (error || !data.user) {
-            throw new Error("Your NexoApp login has expired. Please sign in again.");
-        }
-
-        currentUser = data.user;
-        updateCommentAccess();
-        console.log("NexoApp login connected.");
-
-    } catch (error) {
-        console.error(error);
-        currentUser = null;
-
-        showMessage(
-            pageRole === "viewer" ? "viewerMessage" : "setupMessage",
-            error.message || "Login verification failed.",
-            true
-        );
+  try {
+    if (realtimeChannel && supabaseClient) {
+      await supabaseClient.removeChannel(realtimeChannel);
+      realtimeChannel = null;
     }
+
+    supabaseClient = createSupabaseClient(accessToken);
+    await supabaseClient.realtime.setAuth(accessToken);
+
+    const { data, error } = await supabaseClient.auth.getUser(accessToken);
+
+    if (error || !data.user) {
+      throw new Error("Your NexoApp login has expired. Please sign in again.");
+    }
+
+    currentUser = data.user;
+    updateCommentAccess();
+    console.log("NexoApp login connected.");
+
+  } catch (error) {
+    console.error(error);
+    currentUser = null;
+
+    showMessage(
+      pageRole === "viewer" ? "viewerMessage" : "setupMessage",
+      error.message || "Login verification failed.",
+      true
+    );
+  }
 };
 
 /* COMMENT ACCESS */
 function updateCommentAccess() {
-    const input = document.getElementById("commentText");
-    const button = document.getElementById("sendCommentButton");
-    const allowed = !!(accessToken && currentUser);
+  const input = document.getElementById("commentText");
+  const button = document.getElementById("sendCommentButton");
+  const allowed = !!(accessToken && currentUser);
 
-    input.disabled = !allowed;
-    button.disabled = !allowed;
+  input.disabled = !allowed;
+  button.disabled = !allowed;
 
-    input.placeholder = allowed
-        ? "Type a comment..."
-        : "Sign in through NexoApp to comment...";
+  input.placeholder = allowed
+    ? "Type a comment..."
+    : "Sign in through NexoApp to comment...";
 }
 
 function requireLogin() {
-    if (!accessToken || !supabaseClient || !currentUser) {
-        throw new Error("NexoApp login is not connected. Please reopen this page inside NexoApp.");
-    }
+  if (!accessToken || !supabaseClient || !currentUser) {
+    throw new Error("NexoApp login is not connected. Please reopen this page inside NexoApp.");
+  }
 }
 
 function createRoomID() {
-    return "nexo-live-" +
-        Date.now().toString(36) +
-        Math.random().toString(36).substring(2, 8);
+  return "nexo-live-" +
+    Date.now().toString(36) +
+    Math.random().toString(36).substring(2, 8);
 }
 
 /* ENTER LIVE SCREEN */
 function enterLiveScreen() {
-    document.getElementById("setupScreen").classList.add("hidden");
-    document.getElementById("viewerScreen").classList.add("hidden");
-    document.getElementById("liveScreen").classList.remove("hidden");
+  document.getElementById("setupScreen").classList.add("hidden");
+  document.getElementById("viewerScreen").classList.add("hidden");
+  document.getElementById("liveScreen").classList.remove("hidden");
 
-    document.getElementById("liveTitle").textContent =
-        broadcastData.title || "NexoApp Live";
+  document.getElementById("liveTitle").textContent =
+    broadcastData.title || "NexoApp Live";
 
-    document.getElementById("liveDescription").textContent =
-        broadcastData.description || "";
+  document.getElementById("liveDescription").textContent =
+    broadcastData.description || "";
 
-    document.getElementById("liveCategory").textContent =
-        broadcastData.category || "Live Broadcast";
+  document.getElementById("liveCategory").textContent =
+    broadcastData.category || "Live Broadcast";
 
-    document.getElementById("hostControls").classList.toggle("hidden", !isHost);
-    document.getElementById("viewerControls").classList.toggle("hidden", isHost);
-    document.getElementById("commentInput").classList.remove("hidden");
+  document.getElementById("hostControls").classList.toggle("hidden", !isHost);
+  document.getElementById("viewerControls").classList.toggle("hidden", isHost);
+  document.getElementById("reactionBar").classList.toggle("hidden", isHost);
 
-    commentsVisible = true;
-    document.getElementById("commentsPanel").classList.remove("hidden");
+  document.getElementById("commentInput").classList.remove("hidden");
 
-    setControlLabel("hostCommentsButton", "Hide comments");
-    setControlLabel("viewerCommentsButton", "Hide comments");
+  commentsVisible = true;
+  document.getElementById("commentsPanel").classList.remove("hidden");
 
-    document.getElementById("commentList").innerHTML =
-        '<div class="empty-comments">Loading comments...</div>';
+  setControlLabel("hostCommentsButton", "Hide comments");
+  setControlLabel("viewerCommentsButton", "Hide comments");
 
-    stopLiveTimer();
-    updateCommentAccess();
-    setStatus("CONNECTING");
+  document.getElementById("commentList").innerHTML =
+    '<div class="empty-comments">Loading comments...</div>';
+
+  stopLiveTimer();
+  updateCommentAccess();
+  setStatus("CONNECTING");
 }
 
 /* START BROADCAST */
 async function startLive() {
-    if (finishing) return;
+  if (finishing) return;
 
-    setStartButtonBusy(true);
+  setStartButtonBusy(true);
 
-    try {
-        requireLogin();
-        hideMessage("setupMessage");
+  try {
+    requireLogin();
+    hideMessage("setupMessage");
 
-        const title = document.getElementById("broadcastTitle").value.trim();
-        const description = document.getElementById("broadcastDescription").value.trim();
-        const category = document.getElementById("category").value;
-        const visibility = document.getElementById("audience").value;
+    const title = document.getElementById("broadcastTitle").value.trim();
+    const description = document.getElementById("broadcastDescription").value.trim();
+    const category = document.getElementById("category").value;
+    const visibility = document.getElementById("audience").value;
 
-        if (!title || !description) {
-            throw new Error("Enter a broadcast title and description.");
-        }
-
-        if (visibility !== "public") {
-            throw new Error("Private broadcasts are not enabled yet. Please select Public.");
-        }
-
-        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-            throw new Error("Camera access is unavailable. Open NexoApp using HTTPS.");
-        }
-
-        if (typeof window.MediaMTXWebRTCPublisher === "undefined") {
-            throw new Error("MediaMTX publishing library did not load.");
-        }
-
-        showMessage("setupMessage", "Requesting camera and microphone...");
-
-        localStream = await navigator.mediaDevices.getUserMedia({
-            audio: true,
-            video: {
-                facingMode: "user",
-                width: { ideal: 1280 },
-                height: { ideal: 720 }
-            }
-        });
-
-        roomID = createRoomID();
-        isHost = true;
-        finishing = false;
-        micEnabled = true;
-        cameraEnabled = true;
-
-        setControlLabel("micButton", "Mute microphone");
-        setControlLabel("cameraButton", "Turn camera off");
-
-        document.getElementById("micButton").classList.remove("off");
-        document.getElementById("cameraButton").classList.remove("off");
-
-        broadcastData = { title, description, category, visibility };
-
-        showMessage("setupMessage", "Creating your broadcast...");
-
-        const { error: insertError } = await supabaseClient
-            .from("live_streams")
-            .insert({
-                room_id: roomID,
-                host_id: currentUser.id,
-                title,
-                description,
-                category,
-                status: "live",
-                visibility: "public"
-            });
-
-        if (insertError) throw insertError;
-
-        enterLiveScreen();
-
-        const video = document.getElementById("liveVideo");
-        video.srcObject = localStream;
-        video.muted = true;
-        await video.play();
-
-        publisher = new window.MediaMTXWebRTCPublisher({
-            url: LIVE_SERVER + "/" + roomID + "/whip",
-            token: accessToken,
-            stream: localStream,
-            videoCodec: "h264/90000",
-            videoBitrate: 1200,
-            audioCodec: "opus/48000",
-            audioBitrate: 64,
-            audioVoice: true,
-
-            onConnected: function() {
-                if (!isHost || finishing) return;
-
-                startLiveTimer();
-                setStatus("LIVE");
-
-                document.getElementById("viewerCount").textContent = "● LIVE";
-                document.getElementById("liveLabel").textContent = "LIVE";
-
-                hideMessage("liveMessage");
-            },
-
-            onError: function(error) {
-                if (!isHost || finishing) return;
-
-                showMessage(
-                    "liveMessage",
-                    "Broadcast connection: " + error,
-                    true
-                );
-
-                setStatus("RECONNECTING");
-                document.getElementById("viewerCount").textContent = "● RECONNECTING";
-            }
-        });
-
-        startComments();
-        setStatus("CONNECTING");
-
-    } catch (error) {
-        console.error(error);
-        stopLiveTimer();
-
-        showMessage(
-            "setupMessage",
-            error.message || "Unable to start broadcast.",
-            true
-        );
-
-        stopMedia();
-
-        if (roomID && supabaseClient && currentUser) {
-            try {
-                await supabaseClient
-                    .from("live_streams")
-                    .update({
-                        status: "ended",
-                        ended_at: new Date().toISOString()
-                    })
-                    .eq("room_id", roomID)
-                    .eq("host_id", currentUser.id);
-            } catch (updateError) {
-                console.error("Stream cleanup:", updateError);
-            }
-        }
-
-        closeComments();
-        roomID = "";
-        isHost = false;
-        setStartButtonBusy(false);
+    if (!title || !description) {
+      throw new Error("Enter a broadcast title and description.");
     }
+
+    if (visibility !== "public") {
+      throw new Error("Private broadcasts are not enabled yet. Please select Public.");
+    }
+
+    if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+      throw new Error("Camera access is unavailable. Open NexoApp using HTTPS.");
+    }
+
+    if (typeof window.MediaMTXWebRTCPublisher === "undefined") {
+      throw new Error("MediaMTX publishing library did not load.");
+    }
+
+    showMessage("setupMessage", "Requesting camera and microphone...");
+
+    localStream = await navigator.mediaDevices.getUserMedia({
+      audio: true,
+      video: {
+        facingMode: "user",
+        width: { ideal: 1280 },
+        height: { ideal: 720 }
+      }
+    });
+
+    roomID = createRoomID();
+    isHost = true;
+    finishing = false;
+    micEnabled = true;
+    cameraEnabled = true;
+
+    setControlLabel("micButton", "Mute microphone");
+    setControlLabel("cameraButton", "Turn camera off");
+
+    document.getElementById("micButton").classList.remove("off");
+    document.getElementById("cameraButton").classList.remove("off");
+
+    broadcastData = { title, description, category, visibility };
+
+    showMessage("setupMessage", "Creating your broadcast...");
+
+    const { error: insertError } = await supabaseClient
+      .from("live_streams")
+      .insert({
+        room_id: roomID,
+        host_id: currentUser.id,
+        title,
+        description,
+        category,
+        status: "live",
+        visibility: "public"
+      });
+
+    if (insertError) throw insertError;
+
+    enterLiveScreen();
+
+    const video = document.getElementById("liveVideo");
+    video.srcObject = localStream;
+    video.muted = true;
+    await video.play();
+
+    publisher = new window.MediaMTXWebRTCPublisher({
+      url: LIVE_SERVER + "/" + roomID + "/whip",
+      token: accessToken,
+      stream: localStream,
+      videoCodec: "h264/90000",
+      videoBitrate: 1200,
+      audioCodec: "opus/48000",
+      audioBitrate: 64,
+      audioVoice: true,
+
+      onConnected: function() {
+        if (!isHost || finishing) return;
+
+        startLiveTimer();
+        setStatus("LIVE");
+        document.getElementById("viewerCount").textContent = "● LIVE";
+        document.getElementById("liveLabel").textContent = "LIVE";
+        hideMessage("liveMessage");
+      },
+
+      onError: function(error) {
+        if (!isHost || finishing) return;
+
+        showMessage("liveMessage", "Broadcast connection: " + error, true);
+        setStatus("RECONNECTING");
+        document.getElementById("viewerCount").textContent = "● RECONNECTING";
+      }
+    });
+
+    startComments();
+    setStatus("CONNECTING");
+
+  } catch (error) {
+    console.error(error);
+    stopLiveTimer();
+
+    showMessage("setupMessage", error.message || "Unable to start broadcast.", true);
+    stopMedia();
+
+    if (roomID && supabaseClient && currentUser) {
+      try {
+        await supabaseClient
+          .from("live_streams")
+          .update({
+            status: "ended",
+            ended_at: new Date().toISOString()
+          })
+          .eq("room_id", roomID)
+          .eq("host_id", currentUser.id);
+      } catch (updateError) {
+        console.error("Stream cleanup:", updateError);
+      }
+    }
+
+    closeComments();
+    roomID = "";
+    isHost = false;
+    setStartButtonBusy(false);
+  }
 }
 
 /* JOIN PUBLIC BROADCAST */
 async function joinLive() {
-    try {
-        hideMessage("viewerMessage");
+  try {
+    hideMessage("viewerMessage");
 
-        roomID = params.get("room") || "";
+    roomID = params.get("room") || "";
 
-        if (!/^nexo-live-[a-zA-Z0-9_-]+$/.test(roomID)) {
-            throw new Error("The broadcast link is invalid.");
-        }
-
-        if (typeof window.MediaMTXWebRTCReader === "undefined") {
-            throw new Error("MediaMTX playback library did not load.");
-        }
-
-        finishing = false;
-        isHost = false;
-
-        const { data: stream, error } = await supabaseClient
-            .from("live_streams")
-            .select("room_id,title,description,category,status,visibility,created_at")
-            .eq("room_id", roomID)
-            .eq("status", "live")
-            .eq("visibility", "public")
-            .maybeSingle();
-
-        if (error) throw error;
-
-        if (!stream) {
-            throw new Error("This public broadcast is no longer available.");
-        }
-
-        broadcastData = {
-            title: stream.title || "NexoApp Live",
-            description: stream.description || "",
-            category: stream.category || "Live Broadcast"
-        };
-
-        enterLiveScreen();
-
-        if (stream.created_at) {
-            startLiveTimer(stream.created_at);
-        }
-
-        reader = new window.MediaMTXWebRTCReader({
-            url: LIVE_SERVER + "/" + roomID + "/whep",
-
-            onError: function(error) {
-                showMessage(
-                    "liveMessage",
-                    "Unable to play broadcast: " + error,
-                    true
-                );
-
-                setStatus("RECONNECTING");
-                document.getElementById("viewerCount").textContent = "● RECONNECTING";
-            },
-
-            onTrack: function(event) {
-                const video = document.getElementById("liveVideo");
-
-                if (event.streams && event.streams[0]) {
-                    video.srcObject = event.streams[0];
-                    video.muted = false;
-
-                    video.play().catch(() => {
-                        video.muted = true;
-                        video.play().catch(() => {});
-                    });
-                }
-
-                setStatus("LIVE");
-                document.getElementById("viewerCount").textContent = "● LIVE";
-            }
-        });
-
-        startComments();
-
-    } catch (error) {
-        console.error(error);
-        stopLiveTimer();
-
-        showMessage(
-            "viewerMessage",
-            error.message || "Unable to join broadcast.",
-            true
-        );
+    if (!/^nexo-live-[a-zA-Z0-9_-]+$/.test(roomID)) {
+      throw new Error("The broadcast link is invalid.");
     }
+
+    if (typeof window.MediaMTXWebRTCReader === "undefined") {
+      throw new Error("MediaMTX playback library did not load.");
+    }
+
+    finishing = false;
+    isHost = false;
+
+    const { data: stream, error } = await supabaseClient
+      .from("live_streams")
+      .select("room_id,title,description,category,status,visibility,created_at")
+      .eq("room_id", roomID)
+      .eq("status", "live")
+      .eq("visibility", "public")
+      .maybeSingle();
+
+    if (error) throw error;
+    if (!stream) throw new Error("This public broadcast is no longer available.");
+
+    broadcastData = {
+      title: stream.title || "NexoApp Live",
+      description: stream.description || "",
+      category: stream.category || "Live Broadcast"
+    };
+
+    enterLiveScreen();
+
+    if (stream.created_at) startLiveTimer(stream.created_at);
+
+    reader = new window.MediaMTXWebRTCReader({
+      url: LIVE_SERVER + "/" + roomID + "/whep",
+
+      onError: function(error) {
+        showMessage("liveMessage", "Unable to play broadcast: " + error, true);
+        setStatus("RECONNECTING");
+        document.getElementById("viewerCount").textContent = "● RECONNECTING";
+      },
+
+      onTrack: function(event) {
+        const video = document.getElementById("liveVideo");
+
+        if (event.streams && event.streams[0]) {
+          video.srcObject = event.streams[0];
+          video.muted = false;
+
+          video.play().catch(() => {
+            video.muted = true;
+            video.play().catch(() => {});
+          });
+        }
+
+        setStatus("LIVE");
+        document.getElementById("viewerCount").textContent = "● LIVE";
+      }
+    });
+
+    startComments();
+
+  } catch (error) {
+    console.error(error);
+    stopLiveTimer();
+
+    showMessage("viewerMessage", error.message || "Unable to join broadcast.", true);
+  }
 }
 
 /* MICROPHONE */
 function toggleMic() {
-    if (!localStream || !isHost) return;
+  if (!localStream || !isHost) return;
 
-    micEnabled = !micEnabled;
+  micEnabled = !micEnabled;
+  localStream.getAudioTracks().forEach(track => track.enabled = micEnabled);
 
-    localStream.getAudioTracks().forEach(track => {
-        track.enabled = micEnabled;
-    });
-
-    const button = document.getElementById("micButton");
-
-    button.classList.toggle("off", !micEnabled);
-    setControlLabel(
-        "micButton",
-        micEnabled ? "Mute microphone" : "Unmute microphone"
-    );
+  const button = document.getElementById("micButton");
+  button.classList.toggle("off", !micEnabled);
+  setControlLabel("micButton", micEnabled ? "Mute microphone" : "Unmute microphone");
 }
 
 /* CAMERA */
 function toggleCamera() {
-    if (!localStream || !isHost) return;
+  if (!localStream || !isHost) return;
 
-    cameraEnabled = !cameraEnabled;
+  cameraEnabled = !cameraEnabled;
+  localStream.getVideoTracks().forEach(track => track.enabled = cameraEnabled);
 
-    localStream.getVideoTracks().forEach(track => {
-        track.enabled = cameraEnabled;
-    });
-
-    const button = document.getElementById("cameraButton");
-
-    button.classList.toggle("off", !cameraEnabled);
-    setControlLabel(
-        "cameraButton",
-        cameraEnabled ? "Turn camera off" : "Turn camera on"
-    );
+  const button = document.getElementById("cameraButton");
+  button.classList.toggle("off", !cameraEnabled);
+  setControlLabel("cameraButton", cameraEnabled ? "Turn camera off" : "Turn camera on");
 }
 
 /* COMMENTS */
 function startComments() {
-    if (!supabaseClient || !roomID) return;
+  if (!supabaseClient || !roomID) return;
 
-    if (realtimeChannel) {
-        supabaseClient.removeChannel(realtimeChannel);
-        realtimeChannel = null;
-    }
+  if (realtimeChannel) {
+    supabaseClient.removeChannel(realtimeChannel);
+    realtimeChannel = null;
+  }
 
-    loadComments();
+  loadComments();
 
-    realtimeChannel = supabaseClient
-        .channel("live-comments-" + roomID)
-        .on(
-            "postgres_changes",
-            {
-                event: "INSERT",
-                schema: "public",
-                table: "live_comments",
-                filter: "room_id=eq." + roomID
-            },
-            function(payload) {
-                addCommentToScreen(payload.new);
-            }
-        )
-        .subscribe();
+  realtimeChannel = supabaseClient
+    .channel("live-comments-" + roomID)
+    .on(
+      "postgres_changes",
+      {
+        event: "INSERT",
+        schema: "public",
+        table: "live_comments",
+        filter: "room_id=eq." + roomID
+      },
+      function(payload) {
+        addCommentToScreen(payload.new);
+      }
+    )
+    .subscribe();
 }
 
 async function loadComments() {
-    const list = document.getElementById("commentList");
+  const list = document.getElementById("commentList");
 
-    const { data, error } = await supabaseClient
-        .from("live_comments")
-        .select("id,display_name,body,created_at")
-        .eq("room_id", roomID)
-        .order("created_at", { ascending: true })
-        .limit(100);
+  const { data, error } = await supabaseClient
+    .from("live_comments")
+    .select("id,display_name,body,created_at")
+    .eq("room_id", roomID)
+    .order("created_at", { ascending: true })
+    .limit(100);
 
-    if (error) {
-        list.innerHTML = '<div class="empty-comments">Comments are not available yet.</div>';
-        console.error("Comments:", error.message);
-        return;
-    }
+  if (error) {
+    list.innerHTML = '<div class="empty-comments">Comments are not available yet.</div>';
+    console.error("Comments:", error.message);
+    return;
+  }
 
-    list.innerHTML = "";
+  list.innerHTML = "";
 
-    if (!data || data.length === 0) {
-        list.innerHTML = '<div class="empty-comments">Be the first to comment.</div>';
-        return;
-    }
+  if (!data || data.length === 0) {
+    list.innerHTML = '<div class="empty-comments">Be the first to comment.</div>';
+    return;
+  }
 
-    data.forEach(addCommentToScreen);
+  data.forEach(addCommentToScreen);
 }
 
 function addCommentToScreen(item) {
-    const list = document.getElementById("commentList");
-    if (!item || !item.id) return;
+  const list = document.getElementById("commentList");
+  if (!item || !item.id) return;
 
-    if (list.querySelector('[data-comment-id="' + item.id + '"]')) return;
+  if (list.querySelector('[data-comment-id="' + item.id + '"]')) return;
 
-    const empty = list.querySelector(".empty-comments");
-    if (empty) empty.remove();
+  const empty = list.querySelector(".empty-comments");
+  if (empty) empty.remove();
 
-    const comment = document.createElement("div");
-    comment.className = "comment";
-    comment.dataset.commentId = item.id;
+  const comment = document.createElement("div");
+  comment.className = "comment";
+  comment.dataset.commentId = item.id;
 
-    const username = document.createElement("strong");
-    username.textContent = (item.display_name || "Member") + ": ";
+  const username = document.createElement("strong");
+  username.textContent = (item.display_name || "Member") + ": ";
 
-    comment.appendChild(username);
-    comment.appendChild(document.createTextNode(item.body || ""));
+  comment.appendChild(username);
+  comment.appendChild(document.createTextNode(item.body || ""));
 
-    list.appendChild(comment);
-    list.scrollTop = list.scrollHeight;
+  list.appendChild(comment);
+  list.scrollTop = list.scrollHeight;
 }
 
 /* SEND COMMENT */
 async function sendComment() {
-    try {
-        requireLogin();
+  try {
+    requireLogin();
 
-        const input = document.getElementById("commentText");
-        const body = input.value.trim();
+    const input = document.getElementById("commentText");
+    const body = input.value.trim();
 
-        if (!body) return;
-        if (!roomID) throw new Error("No live broadcast is open.");
+    if (!body) return;
+    if (!roomID) throw new Error("No live broadcast is open.");
 
-        const displayName = (
-            currentUser?.user_metadata?.full_name ||
-            currentUser?.user_metadata?.name ||
-            currentUser?.user_metadata?.username ||
-            currentUser?.email ||
-            "NexoApp Member"
-        ).trim();
+    const displayName = (
+      currentUser?.user_metadata?.full_name ||
+      currentUser?.user_metadata?.name ||
+      currentUser?.user_metadata?.username ||
+      currentUser?.email ||
+      "NexoApp Member"
+    ).trim();
 
-        const { error } = await supabaseClient
-            .from("live_comments")
-            .insert({
-                room_id: roomID,
-                user_id: currentUser.id,
-                display_name: displayName,
-                body
-            });
+    const { error } = await supabaseClient
+      .from("live_comments")
+      .insert({
+        room_id: roomID,
+        user_id: currentUser.id,
+        display_name: displayName,
+        body
+      });
 
-        if (error) throw error;
+    if (error) throw error;
+    input.value = "";
 
-        input.value = "";
-
-    } catch (error) {
-        showMessage(
-            "liveMessage",
-            error.message || "Unable to send comment.",
-            true
-        );
-    }
+  } catch (error) {
+    showMessage("liveMessage", error.message || "Unable to send comment.", true);
+  }
 }
 
 /* SHOW / HIDE COMMENTS */
 function toggleComments() {
-    commentsVisible = !commentsVisible;
+  commentsVisible = !commentsVisible;
 
-    document.getElementById("commentsPanel")
-        .classList.toggle("hidden", !commentsVisible);
+  document.getElementById("commentsPanel")
+    .classList.toggle("hidden", !commentsVisible);
 
-    const label = commentsVisible ? "Hide comments" : "Show comments";
-
-    setControlLabel("hostCommentsButton", label);
-    setControlLabel("viewerCommentsButton", label);
+  const label = commentsVisible ? "Hide comments" : "Show comments";
+  setControlLabel("hostCommentsButton", label);
+  setControlLabel("viewerCommentsButton", label);
 }
 
 /* SHARE BROADCAST */
 async function shareLive() {
-    if (!roomID) return;
+  if (!roomID) return;
 
-    const url = new URL(location.href);
-    url.search = "";
-    url.searchParams.set("role", "viewer");
-    url.searchParams.set("room", roomID);
+  const url = new URL(location.href);
+  url.search = "";
+  url.searchParams.set("role", "viewer");
+  url.searchParams.set("room", roomID);
 
-    try {
-        if (navigator.share) {
-            await navigator.share({
-                title: broadcastData.title || "NexoApp Live",
-                text: broadcastData.description || "Watch this NexoApp broadcast.",
-                url: url.toString()
-            });
-        } else if (navigator.clipboard) {
-            await navigator.clipboard.writeText(url.toString());
-            showMessage("liveMessage", "Broadcast link copied.");
-        } else {
-            showMessage("liveMessage", "Share this link: " + url.toString());
-        }
-    } catch (error) {
-        if (error.name !== "AbortError") {
-            showMessage("liveMessage", "Unable to share this broadcast link.", true);
-        }
+  try {
+    if (navigator.share) {
+      await navigator.share({
+        title: broadcastData.title || "NexoApp Live",
+        text: broadcastData.description || "Watch this NexoApp broadcast.",
+        url: url.toString()
+      });
+    } else if (navigator.clipboard) {
+      await navigator.clipboard.writeText(url.toString());
+      showMessage("liveMessage", "Broadcast link copied.");
+    } else {
+      showMessage("liveMessage", "Share this link: " + url.toString());
     }
+  } catch (error) {
+    if (error.name !== "AbortError") {
+      showMessage("liveMessage", "Unable to share this broadcast link.", true);
+    }
+  }
 }
 
 /* STOP MEDIA */
 function stopMedia() {
-    if (publisher) {
-        publisher.close();
-        publisher = null;
-    }
+  if (publisher) {
+    publisher.close();
+    publisher = null;
+  }
 
-    if (reader) {
-        reader.close();
-        reader = null;
-    }
+  if (reader) {
+    reader.close();
+    reader = null;
+  }
 
-    if (localStream) {
-        localStream.getTracks().forEach(track => track.stop());
-        localStream = null;
-    }
+  if (localStream) {
+    localStream.getTracks().forEach(track => track.stop());
+    localStream = null;
+  }
 
-    const video = document.getElementById("liveVideo");
-    video.pause();
-    video.srcObject = null;
+  const video = document.getElementById("liveVideo");
+  video.pause();
+  video.srcObject = null;
 }
 
 /* CLOSE COMMENTS */
 function closeComments() {
-    if (realtimeChannel && supabaseClient) {
-        supabaseClient.removeChannel(realtimeChannel);
-        realtimeChannel = null;
-    }
+  if (realtimeChannel && supabaseClient) {
+    supabaseClient.removeChannel(realtimeChannel);
+    realtimeChannel = null;
+  }
 }
 
 /* END HOST BROADCAST */
 async function endLive() {
-    if (!isHost || finishing) return;
+  if (!isHost || finishing) return;
 
-    finishing = true;
-    setStatus("ENDING");
+  finishing = true;
+  setStatus("ENDING");
+  stopLiveTimer();
+  stopMedia();
 
-    stopLiveTimer();
-    stopMedia();
+  try {
+    if (supabaseClient && roomID && currentUser) {
+      const { error } = await supabaseClient
+        .from("live_streams")
+        .update({
+          status: "ended",
+          ended_at: new Date().toISOString()
+        })
+        .eq("room_id", roomID)
+        .eq("host_id", currentUser.id);
 
-    try {
-        if (supabaseClient && roomID && currentUser) {
-            const { error } = await supabaseClient
-                .from("live_streams")
-                .update({
-                    status: "ended",
-                    ended_at: new Date().toISOString()
-                })
-                .eq("room_id", roomID)
-                .eq("host_id", currentUser.id);
-
-            if (error) {
-                console.error("Could not update stream status:", error.message);
-            }
-        }
-    } catch (error) {
-        console.error("Ending broadcast:", error);
+      if (error) console.error("Could not update stream status:", error.message);
     }
+  } catch (error) {
+    console.error("Ending broadcast:", error);
+  }
 
-    closeComments();
-    returnToSetup();
+  closeComments();
+  returnToSetup();
 }
 
 /* VIEWER LEAVES */
 function leaveLive() {
-    if (finishing) return;
+  if (finishing) return;
 
-    finishing = true;
+  finishing = true;
+  stopLiveTimer();
+  stopMedia();
+  closeComments();
 
-    stopLiveTimer();
-    stopMedia();
-    closeComments();
+  document.getElementById("liveScreen").classList.add("hidden");
+  document.getElementById("viewerScreen").classList.remove("hidden");
 
-    document.getElementById("liveScreen").classList.add("hidden");
-    document.getElementById("viewerScreen").classList.remove("hidden");
-
-    setStatus("READY");
-    roomID = "";
-    finishing = false;
+  setStatus("READY");
+  roomID = "";
+  finishing = false;
 }
 
 /* RETURN HOST TO SETUP */
 function returnToSetup() {
-    stopLiveTimer();
+  stopLiveTimer();
 
-    document.getElementById("liveScreen").classList.add("hidden");
-    document.getElementById("setupScreen").classList.remove("hidden");
-    document.getElementById("commentList").innerHTML = "";
+  document.getElementById("liveScreen").classList.add("hidden");
+  document.getElementById("setupScreen").classList.remove("hidden");
+  document.getElementById("commentList").innerHTML = "";
 
-    roomID = "";
-    isHost = false;
-    finishing = false;
+  roomID = "";
+  isHost = false;
+  finishing = false;
 
-    setStartButtonBusy(false);
-    setStatus("ENDED");
+  setStartButtonBusy(false);
+  setStatus("ENDED");
 }
 
 /* PAGE INITIALIZATION */
 if (pageRole === "viewer") {
-    document.getElementById("setupScreen").classList.add("hidden");
-    document.getElementById("viewerScreen").classList.remove("hidden");
+  document.getElementById("setupScreen").classList.add("hidden");
+  document.getElementById("viewerScreen").classList.remove("hidden");
 
-    document.getElementById("viewerTitle").textContent =
-        params.get("title") || "NexoApp Live";
+  document.getElementById("viewerTitle").textContent =
+    params.get("title") || "NexoApp Live";
 
-    document.getElementById("viewerDescription").textContent =
-        params.get("description") || "Join this broadcast.";
+  document.getElementById("viewerDescription").textContent =
+    params.get("description") || "Join this broadcast.";
 }
 
 /* ENTER KEY SENDS COMMENT */
 document.getElementById("commentText").addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        event.preventDefault();
-        sendComment();
-    }
+  if (event.key === "Enter") {
+    event.preventDefault();
+    sendComment();
+  }
 });
 
 /* INITIAL COMMENT ACCESS */
@@ -1106,15 +1026,14 @@ updateCommentAccess();
 
 /* CLEAN UP WHEN PAGE CLOSES */
 window.addEventListener("beforeunload", function() {
-    stopLiveTimer();
-    stopMedia();
+  stopLiveTimer();
+  stopMedia();
 });
 </script>
 
-
+<!-- PRESENCE, VIEWER COUNT, COMMENTS AND REACTIONS -->
 <script>
 (() => {
-  // Preserve the existing comment sender
   const realSend = sendComment;
 
   sendComment = () => {
@@ -1129,6 +1048,7 @@ window.addEventListener("beforeunload", function() {
 
       currentUser.user_metadata = { ...m, full_name: name };
     }
+
     return realSend();
   };
 
@@ -1139,23 +1059,24 @@ window.addEventListener("beforeunload", function() {
   let timer = null;
   let ready = false;
   let joining = false;
+  let channelReady = false;
 
   const info = document.querySelector(".viewer-info");
   const live = document.getElementById("liveScreen");
 
-  // Viewer count
+  /* VIEWER COUNT */
   const count = document.createElement("span");
   count.style.cssText =
     "display:inline-block;margin-left:8px;cursor:pointer;font-weight:bold";
   info.appendChild(count);
 
-  // Join notification
+  /* JOIN NOTIFICATION */
   const toast = document.createElement("div");
   toast.style.cssText =
     "position:absolute;top:220px;left:10px;z-index:4;padding:8px 12px;border-radius:14px;background:#6a11cb;color:white;display:none";
   live.appendChild(toast);
 
-  // Viewer list
+  /* VIEWER LIST */
   const box = document.createElement("div");
   box.className = "hidden";
   box.style.cssText =
@@ -1172,44 +1093,36 @@ window.addEventListener("beforeunload", function() {
 
   function renderViewers() {
     const people = getViewers();
-
     count.textContent = "👁 " + people.length;
 
     box.textContent =
       "Watching now\n" +
-      (people.map(p => p.name || "Guest").join("\n") ||
-      "No viewers yet");
+      (people.map(p => p.name || "Guest").join("\n") || "No viewers yet");
   }
 
-  // Host can open and close viewer list
   count.addEventListener("click", () => {
     if (!isHost) return;
-
     renderViewers();
     box.classList.toggle("hidden");
   });
 
-  // Mark host comments
+  /* MARK HOST COMMENTS */
   function markHost() {
     if (!hostId) return;
 
     document.querySelectorAll(".comment[data-user]").forEach(el => {
-      if (
-        el.dataset.user === hostId &&
-        !el.dataset.host
-      ) {
+      if (el.dataset.user === hostId && !el.dataset.host) {
         el.dataset.host = "1";
 
         const tag = document.createElement("b");
         tag.textContent = "HOST ";
         tag.style.color = "#ffd54a";
-
         el.prepend(tag);
       }
     });
   }
 
-  // Preserve original comment renderer
+  /* PRESERVE COMMENT RENDERER */
   const originalAddComment = addCommentToScreen;
 
   addCommentToScreen = item => {
@@ -1227,10 +1140,9 @@ window.addEventListener("beforeunload", function() {
     }
   };
 
-  // Load comments
+  /* LOAD COMMENTS WITH USER ID */
   loadComments = async () => {
     const list = document.getElementById("commentList");
-
     if (!list || !roomID) return;
 
     const { data, error } = await supabaseClient
@@ -1258,7 +1170,43 @@ window.addEventListener("beforeunload", function() {
     markHost();
   };
 
-  // Connect to live room presence
+  /* ALLOWED REACTIONS */
+  const allowedReactions = ["👍", "❤️", "😂", "😮", "👏", "🔥"];
+
+  function receiveReaction(payload) {
+    const icon = payload?.icon;
+    if (!allowedReactions.includes(icon)) return;
+    float(icon);
+  }
+
+  /* SEND REACTION */
+  window.nexoSendReaction = async function(icon) {
+    if (!allowedReactions.includes(icon)) return;
+
+    if (!channel || !channelReady) {
+      console.warn("Reaction channel is not ready.");
+      return;
+    }
+
+    /* Show reaction immediately on the sender's screen */
+    float(icon);
+
+    try {
+      const status = await channel.send({
+        type: "broadcast",
+        event: "reaction",
+        payload: { icon }
+      });
+
+      if (status !== "ok") {
+        console.error("Reaction broadcast failed:", status);
+      }
+    } catch (error) {
+      console.error("Reaction error:", error);
+    }
+  };
+
+  /* CONNECT TO LIVE ROOM */
   async function join() {
     if (joining) return;
     joining = true;
@@ -1269,6 +1217,7 @@ window.addEventListener("beforeunload", function() {
       }
 
       channel = null;
+      channelReady = false;
       hostId = "";
       ready = false;
 
@@ -1282,17 +1231,35 @@ window.addEventListener("beforeunload", function() {
 
       if (!room || !client) return;
 
-      const ch = client.channel("live-room-" + room);
+      const ch = client.channel(
+        "live-room-" + room,
+        {
+          config: {
+            broadcast: {
+              self: false
+            }
+          }
+        }
+      );
+
       channel = ch;
 
+      /* RECEIVE REACTIONS FROM OTHER PEOPLE */
+      ch.on(
+        "broadcast",
+        { event: "reaction" },
+        ({ payload }) => {
+          receiveReaction(payload);
+        }
+      );
+
+      /* PRESENCE SYNC */
       ch.on("presence", { event: "sync" }, () => {
         renderViewers();
-
-        if (!ready) {
-          ready = true;
-        }
+        ready = true;
       });
 
+      /* VIEWER JOIN NOTIFICATION */
       ch.on("presence", { event: "join" }, ({ newPresences }) => {
         if (!ready) return;
 
@@ -1302,13 +1269,10 @@ window.addEventListener("beforeunload", function() {
 
         if (!joined.length) return;
 
-        toast.textContent =
-          joined.join(", ") + " joined the live";
-
+        toast.textContent = joined.join(", ") + " joined the live";
         toast.style.display = "block";
 
         clearTimeout(timer);
-
         timer = setTimeout(() => {
           toast.style.display = "none";
         }, 3000);
@@ -1316,93 +1280,148 @@ window.addEventListener("beforeunload", function() {
         renderViewers();
       });
 
+      /* VIEWER LEAVE NOTIFICATION */
       ch.on("presence", { event: "leave" }, () => {
         renderViewers();
       });
 
+      /* SUBSCRIBE TO SHARED ROOM */
       ch.subscribe(async status => {
-        if (status !== "SUBSCRIBED") return;
+        if (status === "SUBSCRIBED") {
+          channelReady = true;
 
-        const metadata = currentUser?.user_metadata || {};
+          const metadata = currentUser?.user_metadata || {};
+          const displayName =
+            params.get("name") ||
+            metadata.full_name ||
+            metadata.name ||
+            metadata.username ||
+            "Member";
 
-        const displayName =
-          params.get("name") ||
-          metadata.full_name ||
-          metadata.name ||
-          metadata.username ||
-          "Member";
+          const { error } = await ch.track({
+            host: !!isHost,
+            name: currentUser ? displayName : "Guest",
+            user_id: currentUser?.id || null
+          });
 
-        await ch.track({
-          host: !!isHost,
-          name: currentUser ? displayName : "Guest",
-          user_id: currentUser?.id || null
-        });
+          if (error) {
+            console.error("Presence tracking:", error);
+          }
 
-        renderViewers();
+          renderViewers();
+        }
+
+        if (
+          status === "CHANNEL_ERROR" ||
+          status === "TIMED_OUT" ||
+          status === "CLOSED"
+        ) {
+          channelReady = false;
+          console.error("Live channel status:", status);
+        }
       });
 
+      /* IDENTIFY HOST */
       if (isHost && currentUser) {
         hostId = currentUser.id;
       } else {
-        const { data } = await client
+        const { data, error } = await client
           .from("live_streams")
           .select("host_id")
           .eq("room_id", room)
           .maybeSingle();
 
+        if (error) console.error("Host lookup:", error);
         hostId = data?.host_id || "";
       }
 
       markHost();
 
+    } catch (error) {
+      channelReady = false;
+      console.error("Live channel:", error);
     } finally {
       joining = false;
     }
   }
 
-  // Detect room or Supabase client changes
-  setInterval(() => {
-    if (
-      roomID !== room ||
-      supabaseClient !== client
-    ) {
+  /* DETECT ROOM OR SUPABASE CLIENT CHANGES */
+  const connectionTimer = setInterval(() => {
+    if (roomID !== room || supabaseClient !== client) {
       join();
     }
   }, 1000);
 
+  /* CLEANUP */
+  window.nexoCloseLivePresence = async function() {
+    clearInterval(connectionTimer);
+    clearTimeout(timer);
+    channelReady = false;
+
+    if (channel && client) {
+      await client.removeChannel(channel);
+    }
+
+    channel = null;
+    client = null;
+    room = "";
+  };
 })();
 </script>
 
+<!-- HOST CAMERA RECONNECTION -->
 <script>
 (() => {
-  let hiddenAt = 0, busy = false;
+  let hiddenAt = 0;
+  let busy = false;
 
   document.addEventListener("visibilitychange", async () => {
-    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (document.hidden) {
+      hiddenAt = Date.now();
+      return;
+    }
+
     if (busy || !isHost || !localStream || finishing) return;
 
     const video = document.getElementById("liveVideo");
     video.play().catch(() => {});
-    const broken = localStream.getTracks().some(t => t.readyState === "ended" || t.muted);
+
+    const broken = localStream.getTracks().some(
+      t => t.readyState === "ended" || t.muted
+    );
+
     if (!broken && Date.now() - hiddenAt < 3000) return;
 
     busy = true;
     const room = roomID;
+
     showMessage("liveMessage", "Reconnecting...");
+
     try {
-      if (publisher) { publisher.close(); publisher = null; }
+      if (publisher) {
+        publisher.close();
+        publisher = null;
+      }
+
       localStream.getTracks().forEach(t => t.stop());
 
       const stream = await navigator.mediaDevices.getUserMedia({
         audio: true,
-        video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } }
+        video: {
+          facingMode: "user",
+          width: { ideal: 1280 },
+          height: { ideal: 720 }
+        }
       });
+
       if (!isHost || finishing || roomID !== room) {
         stream.getTracks().forEach(t => t.stop());
         return;
       }
+
       stream.getAudioTracks().forEach(t => t.enabled = micEnabled);
       stream.getVideoTracks().forEach(t => t.enabled = cameraEnabled);
+
       localStream = stream;
       video.srcObject = stream;
       video.play().catch(() => {});
@@ -1416,9 +1435,17 @@ window.addEventListener("beforeunload", function() {
         audioCodec: "opus/48000",
         audioBitrate: 64,
         audioVoice: true,
-        onConnected: () => { setStatus("LIVE"); hideMessage("liveMessage"); },
-        onError: e => showMessage("liveMessage", "Broadcast connection: " + e, true)
+
+        onConnected: () => {
+          setStatus("LIVE");
+          hideMessage("liveMessage");
+        },
+
+        onError: e => {
+          showMessage("liveMessage", "Broadcast connection: " + e, true);
+        }
       });
+
     } catch (error) {
       showMessage("liveMessage", "Couldn't reconnect: " + error.message, true);
     } finally {
@@ -1428,9 +1455,11 @@ window.addEventListener("beforeunload", function() {
 })();
 </script>
 
+<!-- CHECK WHETHER HOST HAS ENDED THE LIVE -->
 <script>
 setInterval(async () => {
   if (isHost || !roomID || !reader) return;
+
   const room = roomID;
 
   const { data, error } = await supabaseClient
@@ -1447,8 +1476,12 @@ setInterval(async () => {
 }, 3000);
 </script>
 
+<!-- FLOATING REACTION ANIMATION -->
 <script>
 function float(icon) {
+  const live = document.getElementById("liveScreen");
+  if (!live || live.classList.contains("hidden")) return;
+
   for (let i = 0; i < 6; i++) {
     const el = document.createElement("div");
     const size = 30 + Math.random() * 18;
