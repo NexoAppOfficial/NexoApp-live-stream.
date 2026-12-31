@@ -1373,5 +1373,60 @@ window.addEventListener("beforeunload", function() {
 })();
 </script>
 
+<script>
+(() => {
+  let hiddenAt = 0, busy = false;
+
+  document.addEventListener("visibilitychange", async () => {
+    if (document.hidden) { hiddenAt = Date.now(); return; }
+    if (busy || !isHost || !localStream || finishing) return;
+
+    const video = document.getElementById("liveVideo");
+    video.play().catch(() => {});
+    const broken = localStream.getTracks().some(t => t.readyState === "ended" || t.muted);
+    if (!broken && Date.now() - hiddenAt < 3000) return;
+
+    busy = true;
+    const room = roomID;
+    showMessage("liveMessage", "Reconnecting...");
+    try {
+      if (publisher) { publisher.close(); publisher = null; }
+      localStream.getTracks().forEach(t => t.stop());
+
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: true,
+        video: { facingMode: "user", width: { ideal: 1280 }, height: { ideal: 720 } }
+      });
+      if (!isHost || finishing || roomID !== room) {
+        stream.getTracks().forEach(t => t.stop());
+        return;
+      }
+      stream.getAudioTracks().forEach(t => t.enabled = micEnabled);
+      stream.getVideoTracks().forEach(t => t.enabled = cameraEnabled);
+      localStream = stream;
+      video.srcObject = stream;
+      video.play().catch(() => {});
+
+      publisher = new window.MediaMTXWebRTCPublisher({
+        url: LIVE_SERVER + "/" + room + "/whip",
+        token: accessToken,
+        stream,
+        videoCodec: "h264/90000",
+        videoBitrate: 1200,
+        audioCodec: "opus/48000",
+        audioBitrate: 64,
+        audioVoice: true,
+        onConnected: () => { setStatus("LIVE"); hideMessage("liveMessage"); },
+        onError: e => showMessage("liveMessage", "Broadcast connection: " + e, true)
+      });
+    } catch (error) {
+      showMessage("liveMessage", "Couldn't reconnect: " + error.message, true);
+    } finally {
+      busy = false;
+    }
+  });
+})();
+</script>
+
 </body>
 </html>
