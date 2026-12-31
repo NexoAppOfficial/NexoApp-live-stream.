@@ -10,8 +10,8 @@
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
 body{background:#080e1b;color:#fff;min-height:100vh}
-header{height:62px;background:#111c30;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:20}
-.logo{color:#20d6a0;font-size:21px;font-weight:bold}
+header{height:62px;background:#4a0f9e;display:flex;align-items:center;justify-content:space-between;padding:0 16px;position:sticky;top:0;z-index:20}
+.logo{color:#fff;font-size:21px;font-weight:bold}
 .badge{background:#263650;padding:7px 12px;border-radius:20px;font-size:11px;font-weight:bold}
 .container{width:100%;max-width:600px;margin:auto;padding:18px}
 .hidden{display:none!important}
@@ -26,167 +26,185 @@ button{border:0;cursor:pointer;color:white}
 .icon-btn svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .icon-btn:active{transform:scale(.94)}
 .icon-btn:disabled{opacity:.45;cursor:not-allowed}
-.primary-icon{background:#17ce9b;color:#071b16}
+.primary-icon,.send-icon{background:linear-gradient(135deg,#0a62f0,#7a1fff);color:#fff}
 .danger-icon{background:#ed1738;color:white}
-.send-icon{background:#1475ed;color:white}
 .button-row{display:flex;justify-content:center;margin-top:20px}
+
+/* START LIVE BUTTON */
+.go-live-button{
+    width:100%;
+    padding:16px;
+    border-radius:12px;
+    background:linear-gradient(135deg,#0a62f0,#7a1fff);
+    color:#fff;
+    font-size:17px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+.go-live-button:active{transform:scale(.98)}
+
 .note{color:#aab6ca;font-size:12px;line-height:1.5;margin-top:12px}
 .message{padding:12px;border-radius:9px;background:#142139;color:#dce5f3;margin:12px 0;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .error{color:#ff8797}
 .success{color:#20d6a0}
 
 /* LIVE SCREEN */
-#liveScreen{width:100%;max-width:600px;margin:auto;min-height:calc(100vh - 62px);display:flex;flex-direction:column}
-.broadcast-info{padding:14px}
-.broadcast-info p{color:#aab6ca;margin-top:7px;line-height:1.4;font-size:14px}
-.video-stage{width:100%;height:48vh;min-height:260px;max-height:520px;background:#000;position:relative;overflow:hidden}
-#liveVideo{width:100%;height:100%;object-fit:contain;background:#000}
-.live-label{position:absolute;top:12px;left:12px;background:#ed1738;padding:6px 10px;border-radius:5px;font-size:11px;font-weight:bold}
-.viewer-info{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;background:#111c30;font-size:13px;color:#aab6ca}
+#liveScreen{position:fixed;inset:0;z-index:30;min-height:0;background:#000}
+.broadcast-info{position:absolute;top:56px;left:10px;max-width:80%;z-index:2;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#0a62f0,#7a1fff)}
+.broadcast-info p{color:#fff;margin-top:3px;line-height:1.4;font-size:14px}
+.video-stage{position:absolute;inset:0;width:100%;height:100%;min-height:0;max-height:none;background:#000;overflow:hidden}
+#liveVideo{width:100%;height:100%;object-fit:cover;background:#000}
+.live-label{position:absolute;top:12px;left:12px;background:#ed1738;padding:6px 10px;border-radius:5px;font-size:11px;font-weight:bold;z-index:2}
+.viewer-info{position:absolute;top:10px;right:10px;z-index:2;display:flex;align-items:center;gap:10px;padding:7px 12px;border-radius:20px;background:rgba(0,0,0,.55);color:#fff;font-size:12px}
+#liveTimer{font-weight:bold;color:#fff;font-variant-numeric:tabular-nums}
 .viewer-count{color:#20d6a0;font-weight:bold}
-.comments{margin:10px;background:#101a2c;border-radius:12px;display:flex;flex-direction:column;flex:1;min-height:170px;overflow:hidden}
-.comments-title{padding:14px;font-weight:bold;border-bottom:1px solid #2b3a51;font-size:14px}
-#commentList{flex:1;min-height:90px;max-height:220px;overflow-y:auto;padding:12px}
-.comment{margin-bottom:12px;overflow-wrap:anywhere;line-height:1.5;font-size:14px}
-.comment strong{color:#20d6a0}
-.comment-input{display:flex;align-items:center;gap:8px;padding:10px;border-top:1px solid #2b3a51}
-.comment-input input{min-width:0;flex:1}
+.comments{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;margin:0;min-height:0;background:none;overflow:visible;display:flex;flex-direction:column}
+.comments-title{display:none}
+#commentList{min-height:0;max-height:28vh;margin-right:64px;padding:0;overflow-y:auto}
+.comment{width:fit-content;max-width:100%;margin-bottom:8px;padding:8px 12px;border-radius:14px;background:rgba(0,0,0,.5);overflow-wrap:anywhere;line-height:1.5;font-size:14px}
+.comment strong{color:#c9b8ff}
+.comment-input{display:flex;align-items:center;gap:8px;border:0;padding:8px 0 0}
+.comment-input input{min-width:0;flex:1;border:2px solid #9b6bff;border-radius:26px;background:rgba(0,0,0,.6);padding:11px}
 .comment-input .icon-btn{width:42px;height:42px;min-width:42px}
-.controls{display:flex;justify-content:center;align-items:center;gap:12px;padding:13px 8px;background:#111c30;position:sticky;bottom:0;z-index:10}
-.controls .icon-btn{width:48px;height:48px;min-width:48px}
-.control-off{background:#ed1738}
-.empty-comments{color:#8e9bb0;font-size:13px}
+.controls{position:absolute;right:10px;bottom:76px;z-index:3;display:flex;flex-direction:column;align-items:center;gap:12px;padding:0;background:none}
+.controls .icon-btn{width:48px;height:48px;min-width:48px;background:rgba(106,17,203,.85)}
+.controls .danger-icon,.controls .icon-btn.control-off{background:#ed1738}
+.empty-comments{color:#d1d7e3;font-size:13px}
+#liveMessage{position:absolute;top:150px;left:10px;right:10px;z-index:4}
+
+@media(max-width:400px){
+.viewer-info{gap:6px;font-size:10px;padding:7px 9px}
+.controls{right:7px;bottom:65px}
+}
 </style>
 </head>
 
 <body>
 
 <header>
-    <div class="logo">NEXOAPP LIVE</div>
-    <div class="badge" id="statusBadge">READY</div>
+<div class="logo">NEXOAPP LIVE</div>
+<div class="badge" id="statusBadge">READY</div>
 </header>
 
 <!-- HOST SETUP -->
 <div class="container" id="setupScreen">
-    <h2>Create a Live Broadcast</h2>
-    <p class="subtitle">Share your message with people around the world.</p>
+<h2>Create a Live Broadcast</h2>
+<p class="subtitle">Share your message with people around the world.</p>
 
-    <label for="broadcastTitle">Broadcast Title</label>
-    <input id="broadcastTitle" placeholder="Enter broadcast title" maxlength="100">
+<label for="broadcastTitle">Broadcast Title</label>
+<input id="broadcastTitle" placeholder="Enter broadcast title" maxlength="100">
 
-    <label for="broadcastDescription">Description</label>
-    <textarea id="broadcastDescription" placeholder="Describe your broadcast" maxlength="500"></textarea>
+<label for="broadcastDescription">Description</label>
+<textarea id="broadcastDescription" placeholder="Describe your broadcast" maxlength="500"></textarea>
 
-    <label for="category">Category</label>
-    <select id="category">
-        <option>Religion & Ministry</option>
-        <option>Education</option>
-        <option>Music</option>
-        <option>Entertainment</option>
-        <option>News</option>
-        <option>General</option>
-    </select>
+<label for="category">Category</label>
+<select id="category">
+<option>Religion & Ministry</option>
+<option>Education</option>
+<option>Music</option>
+<option>Entertainment</option>
+<option>News</option>
+<option>General</option>
+</select>
 
-    <label for="audience">Audience</label>
-    <select id="audience">
-        <option value="public">Public</option>
-        <option value="private">Private</option>
-    </select>
+<label for="audience">Audience</label>
+<select id="audience">
+<option value="public">Public</option>
+<option value="private">Private</option>
+</select>
 
-    <div class="button-row">
-        <button class="icon-btn primary-icon" onclick="startLive()" title="Start broadcast" aria-label="Start broadcast">
-            <svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"/></svg>
-        </button>
-    </div>
+<div class="button-row">
+<button class="go-live-button" onclick="startLive()">START LIVE</button>
+</div>
 
-    <p class="note">Camera and microphone permissions are required to broadcast.</p>
-    <div id="setupMessage" class="message hidden"></div>
+<p class="note">Camera and microphone permissions are required to broadcast.</p>
+<div id="setupMessage" class="message hidden"></div>
 </div>
 
 <!-- VIEWER ENTRY -->
 <div class="container hidden" id="viewerScreen">
-    <h2 id="viewerTitle">NexoApp Live</h2>
-    <p class="subtitle" id="viewerDescription">Join this broadcast.</p>
+<h2 id="viewerTitle">NexoApp Live</h2>
+<p class="subtitle" id="viewerDescription">Join this broadcast.</p>
 
-    <div class="button-row">
-        <button class="icon-btn primary-icon" onclick="joinLive()" title="Join broadcast" aria-label="Join broadcast">
-            <svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"/></svg>
-        </button>
-    </div>
-    <div id="viewerMessage" class="message hidden"></div>
+<div class="button-row">
+<button class="icon-btn primary-icon" onclick="joinLive()" title="Join broadcast" aria-label="Join broadcast">
+<svg viewBox="0 0 24 24"><polygon points="8 5 19 12 8 19 8 5"/></svg>
+</button>
+</div>
+<div id="viewerMessage" class="message hidden"></div>
 </div>
 
 <!-- LIVE SESSION -->
 <div id="liveScreen" class="hidden">
 
-    <div class="broadcast-info">
-        <h2 id="liveTitle">NexoApp Live</h2>
-        <p id="liveDescription"></p>
-    </div>
+<div class="video-stage">
+<video id="liveVideo" autoplay playsinline></video>
+<div class="live-label" id="liveLabel">LIVE</div>
+</div>
 
-    <div class="video-stage">
-        <video id="liveVideo" autoplay playsinline></video>
-        <div class="live-label" id="liveLabel">LIVE</div>
-    </div>
+<div class="broadcast-info">
+<h2 id="liveTitle">NexoApp Live</h2>
+<p id="liveDescription"></p>
+</div>
 
-    <div class="viewer-info">
-        <span id="liveCategory">Religion & Ministry</span>
-        <span class="viewer-count" id="viewerCount">● CONNECTING</span>
-    </div>
+<div class="viewer-info">
+<span id="liveCategory">Religion & Ministry</span>
+<span id="liveTimer">00:00:00</span>
+<span class="viewer-count" id="viewerCount">● CONNECTING</span>
+</div>
 
-    <div class="comments" id="commentsPanel">
-        <div class="comments-title">Live Comments</div>
-        <div id="commentList">
-            <div class="empty-comments">Welcome to NexoApp Live.</div>
-        </div>
+<div class="comments" id="commentsPanel">
+<div class="comments-title">Live Comments</div>
+<div id="commentList">
+<div class="empty-comments">Welcome to NexoApp Live.</div>
+</div>
+<div class="comment-input" id="commentInput">
+<input id="commentText" placeholder="Sign in through NexoApp to comment..." maxlength="500">
+<button class="icon-btn send-icon" id="sendCommentButton" onclick="sendComment()" title="Send comment" aria-label="Send comment">
+<svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+</button>
+</div>
+</div>
 
-        <div class="comment-input" id="commentInput">
-            <input id="commentText" placeholder="Sign in through NexoApp to comment..." maxlength="500">
-            <button class="icon-btn send-icon" id="sendCommentButton" onclick="sendComment()" title="Send comment" aria-label="Send comment">
-                <svg viewBox="0 0 24 24"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
-            </button>
-        </div>
-    </div>
+<!-- HOST CONTROLS -->
+<div class="controls hidden" id="hostControls">
+<button class="icon-btn" id="micButton" onclick="toggleMic()" title="Mute microphone" aria-label="Mute microphone">
+<svg id="micIcon" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
+</button>
 
-    <!-- HOST CONTROLS -->
-    <div class="controls hidden" id="hostControls">
-        <button class="icon-btn" id="micButton" onclick="toggleMic()" title="Mute microphone" aria-label="Mute microphone">
-            <svg id="micIcon" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5M8 22h8"/></svg>
-        </button>
+<button class="icon-btn" id="cameraButton" onclick="toggleCamera()" title="Turn camera off" aria-label="Turn camera off">
+<svg id="cameraIcon" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>
+</button>
 
-        <button class="icon-btn" id="cameraButton" onclick="toggleCamera()" title="Turn camera off" aria-label="Turn camera off">
-            <svg id="cameraIcon" viewBox="0 0 24 24"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="m16 10 5-3v10l-5-3z"/></svg>
-        </button>
+<button class="icon-btn" onclick="toggleComments()" title="Toggle comments" aria-label="Toggle comments">
+<svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
+</button>
 
-        <button class="icon-btn" onclick="toggleComments()" title="Toggle comments" aria-label="Toggle comments">
-            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
-        </button>
+<button class="icon-btn" onclick="shareLive()" title="Share broadcast" aria-label="Share broadcast">
+<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"/></svg>
+</button>
 
-        <button class="icon-btn" onclick="shareLive()" title="Share broadcast" aria-label="Share broadcast">
-            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"/></svg>
-        </button>
+<button class="icon-btn danger-icon" onclick="endLive()" title="End broadcast" aria-label="End broadcast">
+<svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
+</button>
+</div>
 
-        <button class="icon-btn danger-icon" onclick="endLive()" title="End broadcast" aria-label="End broadcast">
-            <svg viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></svg>
-        </button>
-    </div>
+<!-- VIEWER CONTROLS -->
+<div class="controls hidden" id="viewerControls">
+<button class="icon-btn" onclick="toggleComments()" title="Toggle comments" aria-label="Toggle comments">
+<svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
+</button>
 
-    <!-- VIEWER CONTROLS -->
-    <div class="controls hidden" id="viewerControls">
-        <button class="icon-btn" onclick="toggleComments()" title="Toggle comments" aria-label="Toggle comments">
-            <svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/></svg>
-        </button>
+<button class="icon-btn" onclick="shareLive()" title="Share broadcast" aria-label="Share broadcast">
+<svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"/></svg>
+</button>
 
-        <button class="icon-btn" onclick="shareLive()" title="Share broadcast" aria-label="Share broadcast">
-            <svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="m8.7 10.7 6.6-4.4m-6.6 7 6.6 4.4"/></svg>
-        </button>
+<button class="icon-btn danger-icon" onclick="leaveLive()" title="Leave broadcast" aria-label="Leave broadcast">
+<svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
+</button>
+</div>
 
-        <button class="icon-btn danger-icon" onclick="leaveLive()" title="Leave broadcast" aria-label="Leave broadcast">
-            <svg viewBox="0 0 24 24"><path d="M10 17l5-5-5-5M15 12H3"/><path d="M12 3h7a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-7"/></svg>
-        </button>
-    </div>
-
-    <div id="liveMessage" class="message hidden"></div>
+<div id="liveMessage" class="message hidden"></div>
 </div>
 
 <!-- LIBRARIES -->
@@ -217,14 +235,15 @@ let finishing = false;
 let micEnabled = true;
 let cameraEnabled = true;
 
+let liveTimerInterval = null;
+let liveStartTime = null;
+
 const params = new URLSearchParams(location.search);
 const pageRole = params.get("role");
 
 /* SUPABASE CLIENT */
 function createSupabaseClient(token = "") {
-    const headers = token
-        ? { Authorization: "Bearer " + token }
-        : {};
+    const headers = token ? { Authorization: "Bearer " + token } : {};
 
     return window.supabase.createClient(
         SUPABASE_URL,
@@ -240,14 +259,12 @@ function createSupabaseClient(token = "") {
     );
 }
 
-/* START WITH PUBLIC ANONYMOUS ACCESS */
 supabaseClient = createSupabaseClient();
 
 /* MESSAGES */
 function showMessage(id, message, isError = false) {
     const el = document.getElementById(id);
     if (!el) return;
-
     el.textContent = message;
     el.classList.remove("hidden", "error", "success");
     el.classList.add(isError ? "error" : "success");
@@ -259,6 +276,38 @@ function hideMessage(id) {
 
 function setStatus(text) {
     document.getElementById("statusBadge").textContent = text;
+}
+
+/* BROADCAST TIMER */
+function startLiveTimer() {
+    if (liveTimerInterval) return;
+
+    liveStartTime = Date.now();
+
+    function updateTimer() {
+        if (!liveStartTime) return;
+
+        const elapsed = Math.floor((Date.now() - liveStartTime) / 1000);
+        const hours = String(Math.floor(elapsed / 3600)).padStart(2, "0");
+        const minutes = String(Math.floor((elapsed % 3600) / 60)).padStart(2, "0");
+        const seconds = String(elapsed % 60).padStart(2, "0");
+
+        document.getElementById("liveTimer").textContent =
+            hours + ":" + minutes + ":" + seconds;
+    }
+
+    updateTimer();
+    liveTimerInterval = setInterval(updateTimer, 1000);
+}
+
+function stopLiveTimer() {
+    if (liveTimerInterval) {
+        clearInterval(liveTimerInterval);
+        liveTimerInterval = null;
+    }
+
+    liveStartTime = null;
+    document.getElementById("liveTimer").textContent = "00:00:00";
 }
 
 /* RECEIVE TOKEN FROM KODULAR */
@@ -288,8 +337,7 @@ window.nexoSetAccessToken = async function(token) {
         supabaseClient = createSupabaseClient(accessToken);
         await supabaseClient.realtime.setAuth(accessToken);
 
-        const { data, error } =
-            await supabaseClient.auth.getUser(accessToken);
+        const { data, error } = await supabaseClient.auth.getUser(accessToken);
 
         if (error || !data.user) {
             throw new Error("Your NexoApp login has expired. Please sign in again.");
@@ -297,7 +345,6 @@ window.nexoSetAccessToken = async function(token) {
 
         currentUser = data.user;
         updateCommentAccess();
-
         console.log("NexoApp login connected.");
 
     } catch (error) {
@@ -315,31 +362,48 @@ window.nexoSetAccessToken = async function(token) {
 function updateCommentAccess() {
     const input = document.getElementById("commentText");
     const button = document.getElementById("sendCommentButton");
-
     const allowed = !!(accessToken && currentUser);
 
     input.disabled = !allowed;
     button.disabled = !allowed;
-
     input.placeholder = allowed
         ? "Type a comment..."
         : "Sign in through NexoApp to comment...";
 }
 
-/* REQUIRE HOST LOGIN */
 function requireLogin() {
     if (!accessToken || !supabaseClient || !currentUser) {
-        throw new Error(
-            "NexoApp login is not connected. Please reopen this page inside NexoApp."
-        );
+        throw new Error("NexoApp login is not connected. Please reopen this page inside NexoApp.");
     }
 }
 
-/* CREATE ROOM ID */
 function createRoomID() {
     return "nexo-live-" +
         Date.now().toString(36) +
         Math.random().toString(36).substring(2, 8);
+}
+
+/* ENTER LIVE SCREEN */
+function enterLiveScreen() {
+    document.getElementById("setupScreen").classList.add("hidden");
+    document.getElementById("viewerScreen").classList.add("hidden");
+    document.getElementById("liveScreen").classList.remove("hidden");
+
+    document.getElementById("liveTitle").textContent = broadcastData.title || "NexoApp Live";
+    document.getElementById("liveDescription").textContent = broadcastData.description || "";
+    document.getElementById("liveCategory").textContent = broadcastData.category || "Live Broadcast";
+
+    document.getElementById("hostControls").classList.toggle("hidden", !isHost);
+    document.getElementById("viewerControls").classList.toggle("hidden", isHost);
+    document.getElementById("commentInput").classList.remove("hidden");
+
+    document.getElementById("commentList").innerHTML =
+        '<div class="empty-comments">Loading comments...</div>';
+
+    document.getElementById("liveTimer").textContent = "00:00:00";
+
+    updateCommentAccess();
+    setStatus("CONNECTING");
 }
 
 /* START BROADCAST */
@@ -350,33 +414,21 @@ async function startLive() {
         requireLogin();
         hideMessage("setupMessage");
 
-        const title =
-            document.getElementById("broadcastTitle").value.trim();
-
-        const description =
-            document.getElementById("broadcastDescription").value.trim();
-
-        const category =
-            document.getElementById("category").value;
-
-        const visibility =
-            document.getElementById("audience").value;
+        const title = document.getElementById("broadcastTitle").value.trim();
+        const description = document.getElementById("broadcastDescription").value.trim();
+        const category = document.getElementById("category").value;
+        const visibility = document.getElementById("audience").value;
 
         if (!title || !description) {
             throw new Error("Enter a broadcast title and description.");
         }
 
         if (visibility !== "public") {
-            throw new Error(
-                "Private broadcasts are not enabled yet. Please select Public."
-            );
+            throw new Error("Private broadcasts are not enabled yet. Please select Public.");
         }
 
-        if (!navigator.mediaDevices ||
-            !navigator.mediaDevices.getUserMedia) {
-            throw new Error(
-                "Camera access is unavailable. Open NexoApp using HTTPS."
-            );
+        if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+            throw new Error("Camera access is unavailable. Open NexoApp using HTTPS.");
         }
 
         if (typeof window.MediaMTXWebRTCPublisher === "undefined") {
@@ -400,12 +452,7 @@ async function startLive() {
         micEnabled = true;
         cameraEnabled = true;
 
-        broadcastData = {
-            title,
-            description,
-            category,
-            visibility
-        };
+        broadcastData = { title, description, category, visibility };
 
         showMessage("setupMessage", "Creating your broadcast...");
 
@@ -414,9 +461,9 @@ async function startLive() {
             .insert({
                 room_id: roomID,
                 host_id: currentUser.id,
-                title: title,
-                description: description,
-                category: category,
+                title,
+                description,
+                category,
                 status: "live",
                 visibility: "public"
             });
@@ -441,19 +488,15 @@ async function startLive() {
             audioVoice: true,
 
             onConnected: function() {
+                startLiveTimer();
                 setStatus("LIVE");
-                document.getElementById("viewerCount").textContent =
-                    "● LIVE";
+                document.getElementById("viewerCount").textContent = "● LIVE";
                 document.getElementById("liveLabel").textContent = "LIVE";
                 hideMessage("liveMessage");
             },
 
             onError: function(error) {
-                showMessage(
-                    "liveMessage",
-                    "Broadcast connection: " + error,
-                    true
-                );
+                showMessage("liveMessage", "Broadcast connection: " + error, true);
                 setStatus("RECONNECTING");
             }
         });
@@ -463,6 +506,7 @@ async function startLive() {
 
     } catch (error) {
         console.error(error);
+        stopLiveTimer();
 
         showMessage(
             "setupMessage",
@@ -487,36 +531,6 @@ async function startLive() {
         roomID = "";
         isHost = false;
     }
-}
-
-/* ENTER LIVE SCREEN */
-function enterLiveScreen() {
-    document.getElementById("setupScreen").classList.add("hidden");
-    document.getElementById("viewerScreen").classList.add("hidden");
-    document.getElementById("liveScreen").classList.remove("hidden");
-
-    document.getElementById("liveTitle").textContent =
-        broadcastData.title || "NexoApp Live";
-
-    document.getElementById("liveDescription").textContent =
-        broadcastData.description || "";
-
-    document.getElementById("liveCategory").textContent =
-        broadcastData.category || "Live Broadcast";
-
-    document.getElementById("hostControls")
-        .classList.toggle("hidden", !isHost);
-
-    document.getElementById("viewerControls")
-        .classList.toggle("hidden", isHost);
-
-    document.getElementById("commentInput").classList.remove("hidden");
-
-    document.getElementById("commentList").innerHTML =
-        '<div class="empty-comments">Loading comments...</div>';
-
-    updateCommentAccess();
-    setStatus("CONNECTING");
 }
 
 /* JOIN PUBLIC BROADCAST */
@@ -562,11 +576,7 @@ async function joinLive() {
             url: LIVE_SERVER + "/" + roomID + "/whep",
 
             onError: function(error) {
-                showMessage(
-                    "liveMessage",
-                    "Unable to play broadcast: " + error,
-                    true
-                );
+                showMessage("liveMessage", "Unable to play broadcast: " + error, true);
                 setStatus("RECONNECTING");
             },
 
@@ -576,7 +586,6 @@ async function joinLive() {
                 if (event.streams && event.streams[0]) {
                     video.srcObject = event.streams[0];
                     video.muted = false;
-
                     video.play().catch(() => {
                         video.muted = true;
                         video.play().catch(() => {});
@@ -584,8 +593,7 @@ async function joinLive() {
                 }
 
                 setStatus("LIVE");
-                document.getElementById("viewerCount").textContent =
-                    "● LIVE";
+                document.getElementById("viewerCount").textContent = "● LIVE";
             }
         });
 
@@ -593,11 +601,7 @@ async function joinLive() {
 
     } catch (error) {
         console.error(error);
-        showMessage(
-            "viewerMessage",
-            error.message || "Unable to join broadcast.",
-            true
-        );
+        showMessage("viewerMessage", error.message || "Unable to join broadcast.", true);
     }
 }
 
@@ -606,10 +610,7 @@ function toggleMic() {
     if (!localStream || !isHost) return;
 
     micEnabled = !micEnabled;
-
-    localStream.getAudioTracks().forEach(
-        track => track.enabled = micEnabled
-    );
+    localStream.getAudioTracks().forEach(track => track.enabled = micEnabled);
 
     const button = document.getElementById("micButton");
     button.classList.toggle("control-off", !micEnabled);
@@ -626,10 +627,7 @@ function toggleCamera() {
     if (!localStream || !isHost) return;
 
     cameraEnabled = !cameraEnabled;
-
-    localStream.getVideoTracks().forEach(
-        track => track.enabled = cameraEnabled
-    );
+    localStream.getVideoTracks().forEach(track => track.enabled = cameraEnabled);
 
     const button = document.getElementById("cameraButton");
     button.classList.toggle("control-off", !cameraEnabled);
@@ -680,8 +678,7 @@ async function loadComments() {
         .limit(100);
 
     if (error) {
-        list.innerHTML =
-            '<div class="empty-comments">Comments are not available yet.</div>';
+        list.innerHTML = '<div class="empty-comments">Comments are not available yet.</div>';
         console.error("Comments:", error.message);
         return;
     }
@@ -689,8 +686,7 @@ async function loadComments() {
     list.innerHTML = "";
 
     if (!data || data.length === 0) {
-        list.innerHTML =
-            '<div class="empty-comments">Be the first to comment.</div>';
+        list.innerHTML = '<div class="empty-comments">Be the first to comment.</div>';
         return;
     }
 
@@ -699,12 +695,9 @@ async function loadComments() {
 
 function addCommentToScreen(item) {
     const list = document.getElementById("commentList");
-
     if (!item || !item.id) return;
 
-    if (list.querySelector('[data-comment-id="' + item.id + '"]')) {
-        return;
-    }
+    if (list.querySelector('[data-comment-id="' + item.id + '"]')) return;
 
     const empty = list.querySelector(".empty-comments");
     if (empty) empty.remove();
@@ -717,9 +710,7 @@ function addCommentToScreen(item) {
     username.textContent = (item.display_name || "Member") + ": ";
 
     comment.appendChild(username);
-    comment.appendChild(
-        document.createTextNode(item.body || "")
-    );
+    comment.appendChild(document.createTextNode(item.body || ""));
 
     list.appendChild(comment);
     list.scrollTop = list.scrollHeight;
@@ -734,15 +725,15 @@ async function sendComment() {
         const body = input.value.trim();
 
         if (!body) return;
-        if (!roomID) {
-            throw new Error("No live broadcast is open.");
-        }
+        if (!roomID) throw new Error("No live broadcast is open.");
 
-        const displayName =
-            currentUser.user_metadata?.full_name ||
-            currentUser.user_metadata?.username ||
-            currentUser.email ||
-            "NexoApp Member";
+        const displayName = (
+            currentUser?.user_metadata?.full_name ||
+            currentUser?.user_metadata?.name ||
+            currentUser?.user_metadata?.username ||
+            currentUser?.email ||
+            "NexoApp Member"
+        ).trim();
 
         const { error } = await supabaseClient
             .from("live_comments")
@@ -750,26 +741,20 @@ async function sendComment() {
                 room_id: roomID,
                 user_id: currentUser.id,
                 display_name: displayName,
-                body: body
+                body
             });
 
         if (error) throw error;
-
         input.value = "";
 
     } catch (error) {
-        showMessage(
-            "liveMessage",
-            error.message || "Unable to send comment.",
-            true
-        );
+        showMessage("liveMessage", error.message || "Unable to send comment.", true);
     }
 }
 
 /* SHOW / HIDE COMMENTS */
 function toggleComments() {
-    document.getElementById("commentsPanel")
-        .classList.toggle("hidden");
+    document.getElementById("commentsPanel").classList.toggle("hidden");
 }
 
 /* SHARE BROADCAST */
@@ -778,7 +763,6 @@ async function shareLive() {
 
     const url = new URL(location.href);
     url.search = "";
-
     url.searchParams.set("role", "viewer");
     url.searchParams.set("room", roomID);
 
@@ -786,26 +770,18 @@ async function shareLive() {
         if (navigator.share) {
             await navigator.share({
                 title: broadcastData.title || "NexoApp Live",
-                text: broadcastData.description ||
-                    "Watch this NexoApp broadcast.",
+                text: broadcastData.description || "Watch this NexoApp broadcast.",
                 url: url.toString()
             });
         } else if (navigator.clipboard) {
             await navigator.clipboard.writeText(url.toString());
             showMessage("liveMessage", "Broadcast link copied.");
         } else {
-            showMessage(
-                "liveMessage",
-                "Share this link: " + url.toString()
-            );
+            showMessage("liveMessage", "Share this link: " + url.toString());
         }
     } catch (error) {
         if (error.name !== "AbortError") {
-            showMessage(
-                "liveMessage",
-                "Unable to share this broadcast link.",
-                true
-            );
+            showMessage("liveMessage", "Unable to share this broadcast link.", true);
         }
     }
 }
@@ -847,6 +823,7 @@ async function endLive() {
     finishing = true;
     setStatus("ENDING");
 
+    stopLiveTimer();
     stopMedia();
 
     if (supabaseClient && roomID && currentUser) {
@@ -873,7 +850,6 @@ function leaveLive() {
     if (finishing) return;
 
     finishing = true;
-
     stopMedia();
     closeComments();
 
@@ -881,7 +857,6 @@ function leaveLive() {
     document.getElementById("viewerScreen").classList.remove("hidden");
 
     setStatus("READY");
-
     roomID = "";
     finishing = false;
 }
@@ -890,7 +865,6 @@ function leaveLive() {
 function returnToSetup() {
     document.getElementById("liveScreen").classList.add("hidden");
     document.getElementById("setupScreen").classList.remove("hidden");
-
     document.getElementById("commentList").innerHTML = "";
 
     roomID = "";
@@ -913,50 +887,22 @@ if (pageRole === "viewer") {
 }
 
 /* ENTER KEY SENDS COMMENT */
-document.getElementById("commentText").addEventListener(
-    "keydown",
-    function(event) {
-        if (event.key === "Enter") {
-            event.preventDefault();
-            sendComment();
-        }
+document.getElementById("commentText").addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        event.preventDefault();
+        sendComment();
     }
-);
+});
 
 /* INITIAL COMMENT ACCESS */
 updateCommentAccess();
 
 /* CLEAN UP WHEN PAGE CLOSES */
 window.addEventListener("beforeunload", function() {
+    stopLiveTimer();
     stopMedia();
 });
 </script>
 
 </body>
 </html>
-
-<style>
-header{background:#4a0f9e}
-.logo{color:#fff}
-.primary-icon,.send-icon{background:linear-gradient(135deg,#0a62f0,#7a1fff);color:#fff}
-
-#liveScreen{position:fixed;inset:0;z-index:30;min-height:0;background:#000}
-.video-stage{position:absolute;inset:0;height:100%;min-height:0;max-height:none}
-#liveVideo{object-fit:cover}
-.viewer-info{position:absolute;top:10px;right:10px;z-index:2;gap:10px;padding:7px 12px;border-radius:20px;background:rgba(0,0,0,.55);color:#fff}
-.broadcast-info{position:absolute;top:56px;left:10px;max-width:80%;z-index:2;padding:10px 14px;border-radius:14px;background:linear-gradient(135deg,#0a62f0,#7a1fff)}
-.broadcast-info p{color:#fff;margin-top:3px}
-
-.controls{position:absolute;right:10px;bottom:76px;z-index:3;flex-direction:column;padding:0;background:none}
-.controls .icon-btn{background:rgba(106,17,203,.85)}
-.controls .danger-icon,.controls .icon-btn.control-off{background:#ed1738}
-
-.comments{position:absolute;left:10px;right:10px;bottom:10px;z-index:2;margin:0;min-height:0;background:none;overflow:visible}
-.comments-title{display:none}
-#commentList{min-height:0;max-height:28vh;margin-right:64px;padding:0}
-.comment{width:fit-content;max-width:100%;margin-bottom:8px;padding:8px 12px;border-radius:14px;background:rgba(0,0,0,.5)}
-.comment strong{color:#c9b8ff}
-.comment-input{border:0;padding:8px 0 0}
-.comment-input input{border:2px solid #9b6bff;border-radius:26px;background:rgba(0,0,0,.6)}
-#liveMessage{position:absolute;top:150px;left:10px;right:10px;z-index:4}
-</style>
